@@ -214,7 +214,7 @@ page("index.html", "Khushi Patel, Data Analyst",
 
 <section class="sec about" aria-labelledby="about-h">
   <div class="a-photo">
-    <img src="img/portrait.jpg" alt="Khushi Patel" width="400" height="500" loading="lazy">
+    <img src="img/about-home.jpg" alt="Khushi on a glass observation deck above Manhattan on a sunny day" width="600" height="801" loading="lazy">
     <p class="socials"><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a><a href="mailto:{EMAIL}">Email</a></p>
   </div>
   <div class="a-text">
