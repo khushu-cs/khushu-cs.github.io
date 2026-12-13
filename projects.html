@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Khushi Patel</title>
+<meta name="description" content="Data projects by Khushi Patel: a banking analytics platform, credit risk analysis, complaint search, ARCHER research and more.">
+<meta property="og:title" content="Projects | Khushi Patel">
+<meta property="og:description" content="Data projects by Khushi Patel: a banking analytics platform, credit risk analysis, complaint search, ARCHER research and more.">
+<meta property="og:image" content="img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a class="btn sm" href="resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="proj-top">
+  <p class="eyebrow-s">Projects</p>
+  <h1>Six projects, raw data to answers</h1>
+  <p class="lede">Data platforms, analysis, dashboards and machine learning, all built on real public data. The banking platform, credit risk and complaint projects have live demos.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-f="all" aria-pressed="true">All work <span>6</span></button>
+    <button type="button" data-f="engineering" aria-pressed="false">Data engineering <span>2</span></button>
+    <button type="button" data-f="analytics" aria-pressed="false">Analytics and BI <span>3</span></button>
+    <button type="button" data-f="ml" aria-pressed="false">Machine learning <span>4</span></button>
+    <button type="button" data-f="research" aria-pressed="false">Research <span>1</span></button>
+  </div>
+</section>
+
+<section class="sec" aria-label="Project list">
+  <div class="fitem" data-cat="engineering analytics"><article class="feature">
+    <div class="f-text">
+      <p class="tag"><span class="dot" aria-hidden="true"></span>Live demo you can try</p>
+      <h3>US banking analytics platform</h3>
+      <p>A data platform covering every FDIC-insured bank: quarterly financials, all 76,097 branches, and 422,061 consumer complaints streamed in day by day. PySpark cleans the data in layers, 28 quality checks run on every load, and a star schema feeds Power BI and a live dashboard. You can merge two banks and see where competition would suffer.</p>
+      <ul class="tags"><li>PySpark</li><li>Spark Streaming</li><li>Spark SQL</li><li>Power BI</li><li>Data quality</li></ul>
+      <p class="links"><a class="btn" href="https://us-banking-analytics.streamlit.app">Open the live dashboard</a> <a class="btn ghost" href="banking.html">Read the case study</a></p>
+    </div>
+    <a class="f-shot" href="banking.html" aria-label="Banking platform case study"><img src="img/dashboard_peer.png" alt="Screenshot of the banking dashboard's peer scorecard" loading="lazy"></a>
+  </article></div>
+  <div class="pgroup">
+    <h2>Analytics and data products</h2>
+    <p class="sec-lede">Questions answered end to end, from raw files to something people can use.</p>
+    <ul class="rows">
+      <li data-cat="analytics ml"><a href="credit-risk.html">
+      <span class="r-num">01</span>
+      <span class="r-kind">Risk analytics</span>
+      <span class="r-main"><strong>Credit card default risk</strong><span class="tags"><span>SQL</span><span>pandas</span><span>scikit-learn</span></span></span>
+      <span class="r-desc">Who stops paying, and how early a bank can tell, across 30,000 real cardholders. SQL analysis, early warning signals and a scorecard model with a cutoff tool you can drag.</span>
+      <span class="r-res"><b>0.75 AUC</b><small>on unseen customers</small><b>34%</b><small>default rate after one missed payment</small></span>
+    </a></li>
+      <li data-cat="engineering ml"><a href="complaints.html">
+      <span class="r-num">02</span>
+      <span class="r-kind">Text analytics and search</span>
+      <span class="r-main"><strong>Bank complaint intelligence</strong><span class="tags"><span>DuckDB</span><span>BM25</span><span>Distillation</span></span></span>
+      <span class="r-desc">Four million CFPB complaints turned into a search engine with cited answers, plus a small model that routes each complaint to the right team.</span>
+      <span class="r-res"><b>18&times; smaller</b><small>model, same accuracy</small><b>+56%</b><small>growth in card disputes found</small></span>
+    </a></li>
+      <li data-cat="analytics"><a href="https://github.com/khushu-cs/enterprise-data-analytics-platform/tree/main/powerbi">
+      <span class="r-num">03</span>
+      <span class="r-kind">Analytics and BI</span>
+      <span class="r-main"><strong>Power BI reporting model</strong><span class="tags"><span>Power BI</span><span>DAX</span><span>Star schema</span></span></span>
+      <span class="r-desc">The banking platform's gold layer exported as a Power BI model, with relationships, 13 DAX measures, three report pages and figures to check against.</span>
+      <span class="r-res"><b>13</b><small>DAX measures</small><b>7</b><small>tables in the model</small></span>
+    </a></li>
+    </ul>
+  </div>
+  <div class="pgroup">
+    <h2>Machine learning and research</h2>
+    <p class="sec-lede">Models, experiments and research from my master's.</p>
+    <ul class="rows">
+      <li data-cat="research ml"><a href="archer.html">
+      <span class="r-num">04</span>
+      <span class="r-kind">Research</span>
+      <span class="r-main"><strong>ARCHER: teaching small models to reason</strong><span class="tags"><span>Reinforcement learning</span><span>Python</span><span>LLMs</span></span></span>
+      <span class="r-desc">Research with Prof. Min Song at Stevens on a two-stage framework that helps small language models solve multi-step problems. I'm second author on the paper.</span>
+      <span class="r-res"><b>2 stages</b><small>TRACE and HiGRA</small><b>Second</b><small>author on the paper</small></span>
+    </a></li>
+      <li data-cat="ml"><a href="https://github.com/khushu-cs/ml-projects">
+      <span class="r-num">05</span>
+      <span class="r-kind">Machine learning</span>
+      <span class="r-main"><strong>Churn, fraud and pricing models</strong><span class="tags"><span>Python</span><span>scikit-learn</span><span>Jupyter</span></span></span>
+      <span class="r-desc">Three notebooks taken from exploration to a tested model: bank customer churn, credit card fraud detection and insurance premium prediction.</span>
+      <span class="r-res"><b>3 models</b><small>built and tested</small><b>Notebooks</b><small>on GitHub</small></span>
+    </a></li>
+    </ul>
+  </div>
+  <p class="empty" hidden>No projects in this group yet.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="f-about">
+      <a class="brand light" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+      <p>Data analyst at Accenture. Happy to talk about data, analytics and the projects on this site.</p>
+      <a class="f-mail" href="mailto:khushipatel8777@gmail.com">khushipatel8777@gmail.com</a>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.pdf">Resume</a>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <a href="banking.html">Banking analytics platform</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <a href="https://www.linkedin.com/in/khushi-patel-458190285">LinkedIn</a><a href="https://github.com/khushu-cs">GitHub</a>
+    </div>
+  </div>
+  <p class="f-base">&copy; 2026 Khushi Patel. Built by hand with HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

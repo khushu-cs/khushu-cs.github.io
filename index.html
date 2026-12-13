@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khushi Patel, Data Analyst</title>
+<meta name="description" content="Khushi Patel is a data analyst at Accenture working with SQL, Python, PySpark and Power BI. Projects you can try, built on real public data.">
+<meta property="og:title" content="Khushi Patel, Data Analyst">
+<meta property="og:description" content="Khushi Patel is a data analyst at Accenture working with SQL, Python, PySpark and Power BI. Projects you can try, built on real public data.">
+<meta property="og:image" content="img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a class="btn sm" href="resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero2" aria-labelledby="name">
+  <div class="h-left">
+    <div class="h-top">
+      <img class="portrait-sm" src="img/portrait.jpg" alt="Khushi Patel" width="400" height="500">
+      <div>
+        <p class="badge">Data analyst at Accenture</p>
+        <h1 id="name">Khushi Patel</h1>
+      </div>
+    </div>
+    <p class="h-line">I turn messy data into numbers people can trust and decisions they can act on, with SQL, Python, PySpark and Power BI.</p>
+    <dl class="h-stats">
+      <div><dt>3+ years</dt><dd>as a data analyst</dd></div>
+      <div><dt>35% faster</dt><dd>pipelines at Accenture</dd></div>
+      <div><dt>4.0 GPA</dt><dd>M.S. Computer Science</dd></div>
+    </dl>
+    <p class="links"><a class="btn" href="#work">View my work</a> <a class="btn ghost" href="about.html">My story</a> <a class="btn ghost" href="resume.pdf">Resume</a></p>
+  </div>
+
+  <figure class="pipe" aria-labelledby="pipe-cap">
+    <div class="pipe-top"><span>Banking data platform, live replay</span><span class="live" id="pState"><span class="dot" aria-hidden="true"></span>Streaming</span></div>
+    <ol class="stages">
+      <li data-s="0"><small>Sources</small><strong>FDIC BankFind API and CFPB complaint feed</strong></li>
+      <li data-s="1"><small>Bronze</small><strong>Raw files, kept exactly as delivered</strong></li>
+      <li data-s="2"><small>Silver</small><strong>Cleaned, typed and checked</strong>
+        <span class="chips"><span>28 quality checks</span><span>Duplicates skipped</span><span>Bad rows quarantined</span></span></li>
+      <li data-s="3"><small>Gold</small><strong>Star schema and 6 reporting marts</strong></li>
+      <li data-s="4"><small>Serving</small><strong>Power BI model and live dashboard</strong></li>
+    </ol>
+    <div class="counter" aria-live="off">
+      <div><b id="pRows">0</b><span>complaints loaded</span></div>
+      <div><b id="pWeek">Jul 1, 2025</b><span>week being loaded</span></div>
+      <div><b id="pBad">0</b><span>rows quarantined</span></div>
+    </div>
+    <figcaption id="pipe-cap">A replay of the real streaming run: 35 weekly batches, 422,061 complaints, every one checked before it reached a report.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="work" aria-labelledby="work-h">
+  <h2 id="work-h">Projects built on real data</h2>
+  <p class="sec-lede">End-to-end work on public data, from raw files to answers, starting with a platform you can try right now.</p>
+  <article class="feature">
+    <div class="f-text">
+      <p class="tag"><span class="dot" aria-hidden="true"></span>Live demo you can try</p>
+      <h3>US banking analytics platform</h3>
+      <p>A data platform covering every FDIC-insured bank: quarterly financials, all 76,097 branches, and 422,061 consumer complaints streamed in day by day. PySpark cleans the data in layers, 28 quality checks run on every load, and a star schema feeds Power BI and a live dashboard. You can merge two banks and see where competition would suffer.</p>
+      <ul class="tags"><li>PySpark</li><li>Spark Streaming</li><li>Spark SQL</li><li>Power BI</li><li>Data quality</li></ul>
+      <p class="links"><a class="btn" href="https://us-banking-analytics.streamlit.app">Open the live dashboard</a> <a class="btn ghost" href="banking.html">Read the case study</a></p>
+    </div>
+    <a class="f-shot" href="banking.html" aria-label="Banking platform case study"><img src="img/dashboard_peer.png" alt="Screenshot of the banking dashboard's peer scorecard" loading="lazy"></a>
+  </article>
+  <ul class="rows">
+    <li data-cat="analytics ml"><a href="credit-risk.html">
+      <span class="r-num">01</span>
+      <span class="r-kind">Risk analytics</span>
+      <span class="r-main"><strong>Credit card default risk</strong><span class="tags"><span>SQL</span><span>pandas</span><span>scikit-learn</span></span></span>
+      <span class="r-desc">Who stops paying, and how early a bank can tell, across 30,000 real cardholders. SQL analysis, early warning signals and a scorecard model with a cutoff tool you can drag.</span>
+      <span class="r-res"><b>0.75 AUC</b><small>on unseen customers</small><b>34%</b><small>default rate after one missed payment</small></span>
+    </a></li>
+    <li data-cat="engineering ml"><a href="complaints.html">
+      <span class="r-num">02</span>
+      <span class="r-kind">Text analytics and search</span>
+      <span class="r-main"><strong>Bank complaint intelligence</strong><span class="tags"><span>DuckDB</span><span>BM25</span><span>Distillation</span></span></span>
+      <span class="r-desc">Four million CFPB complaints turned into a search engine with cited answers, plus a small model that routes each complaint to the right team.</span>
+      <span class="r-res"><b>18&times; smaller</b><small>model, same accuracy</small><b>+56%</b><small>growth in card disputes found</small></span>
+    </a></li>
+    <li data-cat="research ml"><a href="archer.html">
+      <span class="r-num">03</span>
+      <span class="r-kind">Research</span>
+      <span class="r-main"><strong>ARCHER: teaching small models to reason</strong><span class="tags"><span>Reinforcement learning</span><span>Python</span><span>LLMs</span></span></span>
+      <span class="r-desc">Research with Prof. Min Song at Stevens on a two-stage framework that helps small language models solve multi-step problems. I'm second author on the paper.</span>
+      <span class="r-res"><b>2 stages</b><small>TRACE and HiGRA</small><b>Second</b><small>author on the paper</small></span>
+    </a></li>
+  </ul>
+  <p class="center"><a class="btn ghost" href="projects.html">See all projects</a></p>
+</section>
+
+<section class="sec" aria-labelledby="do-h">
+  <h2 id="do-h">What I do</h2>
+  <p class="sec-lede">The work I've done at three companies and in my own projects.</p>
+  <ul class="caps">
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span><h3>Analysis and SQL</h3><p>Joins, window functions and CTEs to answer business questions, plus exploratory analysis in Python and pandas.</p></li>
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg></span><h3>Dashboards and reporting</h3><p>Power BI dashboards and KPI tracking that people actually use, and Excel reports automated instead of rebuilt by hand.</p></li>
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h6v4H3zM15 13h6v4h-6zM9 9h3v6h3"/></svg></span><h3>Data pipelines</h3><p>PySpark batch and streaming jobs, layered from raw to reporting-ready, on AWS, Databricks and Snowflake.</p></li>
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><h3>Data quality</h3><p>Validation rules, reconciliation between sources and profiling for duplicates, gaps and outliers, before anything is reported.</p></li>
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18c4-1 6-12 16-12"/><circle cx="7" cy="16" r="1.5"/><circle cx="14" cy="9" r="1.5"/></svg></span><h3>Statistics and modeling</h3><p>Risk scores, classification and model evaluation that's explained in plain terms, with the limits stated honestly.</p></li>
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><h3>Automation</h3><p>Python and SQL scripts that take repetitive work off people's plates: 50% less manual checking at Accenture.</p></li>
+  </ul>
+</section>
+
+<section class="sec alt" aria-labelledby="stack-h">
+  <h2 id="stack-h">The stack I reach for</h2>
+  <p class="sec-lede">Grouped by the kind of work. Pick a topic to read the project behind it.</p>
+  <div class="stack3">
+    <div class="st">
+      <h3>Analytics and BI</h3>
+      <p class="st-label">Projects</p>
+      <ul class="cs-links">
+        <li><a href="banking.html">Bank peer scorecard</a></li>
+        <li><a href="credit-risk.html">Credit risk segments</a></li>
+        <li><a href="complaints.html">Complaint trends in SQL</a></li>
+        <li><a href="https://github.com/khushu-cs/enterprise-data-analytics-platform/tree/main/powerbi">Power BI model</a></li>
+      </ul>
+      <p class="st-label">Tools</p>
+      <p class="tags"><span>SQL</span><span>Excel</span><span>Power BI</span><span>DAX</span><span>pandas</span><span>Streamlit</span></p>
+    </div>
+    <div class="st">
+      <h3>Data engineering</h3>
+      <p class="st-label">Projects</p>
+      <ul class="cs-links">
+        <li><a href="banking.html">Batch and streaming pipeline</a></li>
+        <li><a href="banking.html">Data quality and reconciliation</a></li>
+        <li><a href="banking.html">Matching company names to banks</a></li>
+        <li><a href="complaints.html">Complaint data pipeline</a></li>
+      </ul>
+      <p class="st-label">Tools</p>
+      <p class="tags"><span>PySpark</span><span>Spark SQL</span><span>DuckDB</span><span>Databricks</span><span>Snowflake</span><span>AWS</span></p>
+    </div>
+    <div class="st">
+      <h3>Machine learning and AI</h3>
+      <p class="st-label">Projects</p>
+      <ul class="cs-links">
+        <li><a href="credit-risk.html">Credit risk scorecard</a></li>
+        <li><a href="complaints.html">Search with BM25</a></li>
+        <li><a href="complaints.html">Model distillation</a></li>
+        <li><a href="archer.html">ARCHER research</a></li>
+      </ul>
+      <p class="st-label">Tools</p>
+      <p class="tags"><span>Python</span><span>scikit-learn</span><span>PyTorch</span><span>LLMs</span><span>AWS Bedrock</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" aria-labelledby="about-h">
+  <div class="a-photo">
+    <img src="img/portrait.jpg" alt="Khushi Patel" width="400" height="500" loading="lazy">
+    <p class="socials"><a href="https://www.linkedin.com/in/khushi-patel-458190285">LinkedIn</a><a href="https://github.com/khushu-cs">GitHub</a><a href="mailto:khushipatel8777@gmail.com">Email</a></p>
+  </div>
+  <div class="a-text">
+    <h2 id="about-h">About me</h2>
+    <p>I'm a data analyst at Accenture, where I build validated, reporting-ready datasets with SQL, Python and PySpark across AWS, Databricks and Snowflake.</p>
+    <p>I started my career in Ahmedabad, India, working as an analyst while I finished my engineering degree. In 2024 I moved to the US for my master's at Stevens Institute of Technology, and I graduated in May 2026 with a 4.0.</p>
+    <p>What I enjoy most is the moment a messy dataset finally makes sense: the numbers reconcile, the outliers have a story, and I can explain the answer to someone who doesn't work with data.</p>
+    <p class="links"><a class="btn" href="about.html">More about me</a> <a class="btn ghost" href="resume.pdf">Resume</a></p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="f-about">
+      <a class="brand light" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+      <p>Data analyst at Accenture. Happy to talk about data, analytics and the projects on this site.</p>
+      <a class="f-mail" href="mailto:khushipatel8777@gmail.com">khushipatel8777@gmail.com</a>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.pdf">Resume</a>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <a href="banking.html">Banking analytics platform</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <a href="https://www.linkedin.com/in/khushi-patel-458190285">LinkedIn</a><a href="https://github.com/khushu-cs">GitHub</a>
+    </div>
+  </div>
+  <p class="f-base">&copy; 2026 Khushi Patel. Built by hand with HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

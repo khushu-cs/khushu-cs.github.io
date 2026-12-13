@@ -1,0 +1,36 @@
+<section class="hero2" aria-labelledby="name">
+  <div class="h-left">
+    <div class="h-top">
+      <img class="portrait-sm" src="img/portrait.jpg" alt="Khushi Patel" width="400" height="500">
+      <div>
+        <p class="badge">Data analyst at Accenture</p>
+        <h1 id="name">Khushi Patel</h1>
+      </div>
+    </div>
+    <p class="h-line">I turn messy data into numbers people can trust and decisions they can act on, with SQL, Python, PySpark and Power BI.</p>
+    <dl class="h-stats">
+      <div><dt>3+ years</dt><dd>as a data analyst</dd></div>
+      <div><dt>35% faster</dt><dd>pipelines at Accenture</dd></div>
+      <div><dt>4.0 GPA</dt><dd>M.S. Computer Science</dd></div>
+    </dl>
+    <p class="links"><a class="btn" href="#work">View my work</a> <a class="btn ghost" href="about.html">My story</a> <a class="btn ghost" href="resume.pdf">Resume</a></p>
+  </div>
+
+  <figure class="pipe" aria-labelledby="pipe-cap">
+    <div class="pipe-top"><span>Banking data platform, live replay</span><span class="live" id="pState"><span class="dot" aria-hidden="true"></span>Streaming</span></div>
+    <ol class="stages">
+      <li data-s="0"><small>Sources</small><strong>FDIC BankFind API and CFPB complaint feed</strong></li>
+      <li data-s="1"><small>Bronze</small><strong>Raw files, kept exactly as delivered</strong></li>
+      <li data-s="2"><small>Silver</small><strong>Cleaned, typed and checked</strong>
+        <span class="chips"><span>28 quality checks</span><span>Duplicates skipped</span><span>Bad rows quarantined</span></span></li>
+      <li data-s="3"><small>Gold</small><strong>Star schema and 6 reporting marts</strong></li>
+      <li data-s="4"><small>Serving</small><strong>Power BI model and live dashboard</strong></li>
+    </ol>
+    <div class="counter" aria-live="off">
+      <div><b id="pRows">0</b><span>complaints loaded</span></div>
+      <div><b id="pWeek">Jul 1, 2025</b><span>week being loaded</span></div>
+      <div><b id="pBad">0</b><span>rows quarantined</span></div>
+    </div>
+    <figcaption id="pipe-cap">A replay of the real streaming run: 35 weekly batches, 422,061 complaints, every one checked before it reached a report.</figcaption>
+  </figure>
+</section>

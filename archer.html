@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCHER research | Khushi Patel</title>
+<meta name="description" content="ARCHER: research at Stevens on a two-stage reinforcement learning framework for reasoning in small language models.">
+<meta property="og:title" content="ARCHER research | Khushi Patel">
+<meta property="og:description" content="ARCHER: research at Stevens on a two-stage reinforcement learning framework for reasoning in small language models.">
+<meta property="og:image" content="img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a class="btn sm" href="resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="banner">
+  <h1>ARCHER: teaching small models to reason</h1>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">ARCHER research</span></nav>
+</section><section class="cs-intro">
+  <p class="cs-kind">Research, reinforcement learning, Stevens Institute of Technology</p>
+  <p class="cs-lead">As a research assistant to Prof. Min Song, I worked on a framework that helps small language models solve multi-step reasoning problems, and I'm second author on the paper.</p>
+  <p class="cs-note">This is a high-level account. The code and full results aren't public yet, so this page describes the problem and the approach rather than the details.</p>
+  <dl class="cs-stats"><div><dt>2 stages</dt><dd>TRACE and HiGRA</dd></div><div><dt>Small models</dt><dd>the focus of the work</dd></div><div><dt>Second</dt><dd>author on the paper</dd></div></dl>
+</section><section class="cs-sec prose">
+  <h2>The problem</h2>
+  <p>Large language models can work through multi-step problems, but they're expensive to run. Small models are cheap and fast, yet they often lose the thread halfway through a chain of reasoning. The question behind ARCHER is how to teach a small model to reason more reliably without simply making it bigger.</p>
+  <h2>The approach</h2>
+  <p>ARCHER is a two-stage reinforcement learning framework:</p>
+  <ul>
+    <li><b>TRACE</b> takes written reasoning steps and compiles them into supervision the model can actually execute and check, rather than text it only imitates.</li>
+    <li><b>HiGRA</b> then refines the model's reasoning with reward signals, rewarding steps that execute correctly and lead to the right answer.</li>
+  </ul>
+  <h2>My part</h2>
+  <p>I worked on the project as a research assistant during my master's at Stevens, and I'm second author on the paper. It taught me to design experiments carefully, measure results against a fixed benchmark, and write up the method so someone else could check it.</p>
+  <h2>Why it matters for data work</h2>
+  <p>The habits carry straight over to analytics: define what "correct" means before you start, measure against a fixed set, and don't report a number you can't reproduce.</p>
+</section><section class="cs-end">
+  <a class="back" href="projects.html">&larr; All projects</a>
+  <p class="links"> </p>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="f-about">
+      <a class="brand light" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+      <p>Data analyst at Accenture. Happy to talk about data, analytics and the projects on this site.</p>
+      <a class="f-mail" href="mailto:khushipatel8777@gmail.com">khushipatel8777@gmail.com</a>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.pdf">Resume</a>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <a href="banking.html">Banking analytics platform</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <a href="https://www.linkedin.com/in/khushi-patel-458190285">LinkedIn</a><a href="https://github.com/khushu-cs">GitHub</a>
+    </div>
+  </div>
+  <p class="f-base">&copy; 2026 Khushi Patel. Built by hand with HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

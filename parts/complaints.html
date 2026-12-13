@@ -1,0 +1,56 @@
+<section class="split">
+  <div class="text">
+    <h2>What it does</h2>
+    <p>A pipeline cleans and checks eight months of raw CFPB exports. Along the way it caught 11,782 complaints filed under "Credit card" that were really about credit bureaus, and 2,060 that copied another complaint word for word. Both groups are tagged, not deleted.</p>
+    <p>On top sits a search engine over customers' own stories, and an answer builder that only quotes real complaints and cites their IDs, so it can't make anything up.</p>
+    <h2>Try it: search real complaints</h2>
+    <p>This runs BM25, the same ranking method the app uses, on a sample of 600 complaints about 15 banks. Every result links to the original on the CFPB site.</p>
+  </div>
+  <div class="demo" id="search">
+    <h3>Search what customers actually wrote</h3>
+    <form id="sForm" role="search">
+      <label for="q" class="vh">Search complaints</label>
+      <input id="q" type="search" placeholder="For example: charged a late fee after I paid" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <p class="tries">Try <button data-q="refund for a fraudulent charge">a fraudulent charge</button> <button data-q="account closed without notice">account closed without notice</button> <button data-q="zelle scam">Zelle scam</button> <button data-q="interest rate increase">interest rate going up</button></p>
+    <p class="readout" id="sOut" aria-live="polite"></p>
+    <ol id="sList" class="results"></ol>
+  </div>
+</section>
+
+<section class="findings" aria-labelledby="f-h">
+  <h2 id="f-h">What the SQL showed</h2>
+  <div class="find-grid">
+    <div><span class="big">+56%</span><p>Disputed card purchases, from July and August 2025 to January and February 2026. Complaints about how a company investigated a problem grew just as fast.</p></div>
+    <div><span class="big">36% vs 10%</span><p>Share of complaints that ended with money back at Bank of America against JPMorgan Chase. A higher rate may simply mean a bank fixes more problems.</p></div>
+    <div><span class="big">30.7%</span><p>of card fee and interest complaints got money back, against 2.2% of complaints about getting a card in the first place.</p></div>
+    <div><span class="big">21.3%</span><p>money-back rate on cards for older Americans, against 16.2% for everyone else.</p></div>
+  </div>
+  <figure class="fig"><img src="img/03_issue_trend.png" alt="Credit card complaint issues over time, with disputed purchases growing fastest" loading="lazy"></figure>
+</section>
+
+<section class="steps-sec" aria-labelledby="d-h">
+  <h2 id="d-h">A small model that learned from a big one</h2>
+  <p class="narrow">Every new complaint has to go to one of 16 teams. A large "teacher" model does this well but is 39 MB. I trained a small "student" on the teacher's probabilities instead of just the labels, because "70% fees, 25% payments" carries more information than a single answer.</p>
+  <table class="tbl">
+    <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Macro F1</th><th scope="col">Size</th><th scope="col">Time per 1,000</th></tr></thead>
+    <tbody>
+      <tr><td>Teacher</td><td>62.7%</td><td>0.578</td><td>38.9 MB</td><td>1.35 s</td></tr>
+      <tr><td>Student, labels only</td><td>60.7%</td><td>0.526</td><td>2.1 MB</td><td>0.08 s</td></tr>
+      <tr class="hl"><td>Student, learned from the teacher</td><td>62.7%</td><td>0.573</td><td>2.1 MB</td><td>0.08 s</td></tr>
+    </tbody>
+  </table>
+  <p class="narrow">Same accuracy as the teacher at an eighteenth of the size. 63% across 16 teams sounds low, but customers pick their own category and often choose a close neighbour, so the labels themselves are noisy.</p>
+  <h2 class="sub-h">Testing the search</h2>
+  <p class="narrow">There's no answer key for "which complaints answer this question", so I used one the CFPB already provides. I turned 48 sub-issues into questions and checked how often the top 10 results matched.</p>
+  <table class="tbl">
+    <thead><tr><th scope="col">Method</th><th scope="col">Top-10 match rate</th><th scope="col">Right one in top 3</th><th scope="col">Speed</th></tr></thead>
+    <tbody>
+      <tr><td>Picking at random</td><td>3.9%</td><td></td><td></td></tr>
+      <tr><td>TF-IDF</td><td>36.5%</td><td>75.0%</td><td>22 ms</td></tr>
+      <tr><td>BM25</td><td>41.7%</td><td>81.2%</td><td>3 ms</td></tr>
+      <tr class="hl"><td>BM25 with stemming (used in the app)</td><td>44.6%</td><td>79.2%</td><td>4 ms</td></tr>
+    </tbody>
+  </table>
+</section>

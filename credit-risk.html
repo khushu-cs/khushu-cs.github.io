@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit card default risk | Khushi Patel</title>
+<meta name="description" content="Credit card default risk analysis of 30,000 real cardholders: SQL, early-warning signals, a scorecard model and a risk cutoff tool.">
+<meta property="og:title" content="Credit card default risk | Khushi Patel">
+<meta property="og:description" content="Credit card default risk analysis of 30,000 real cardholders: SQL, early-warning signals, a scorecard model and a risk cutoff tool.">
+<meta property="og:image" content="img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a class="btn sm" href="resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="banner">
+  <h1>Credit card default risk</h1>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Credit card default risk</span></nav>
+</section><section class="cs-intro">
+  <p class="cs-kind">Risk analytics and modeling, on 30,000 real cardholders</p>
+  <p class="cs-lead">I worked out who stops paying their credit card and how early a bank can tell, then turned it into a risk score and an action for every customer.</p>
+  
+  <dl class="cs-stats"><div><dt>0.75</dt><dd>AUC on customers the model never saw</dd></div><div><dt>34%</dt><dd>default rate after one missed payment</dd></div><div><dt>12</dt><dd>data problems found and logged</dd></div></dl>
+</section><section class="cs-sec"><p class="links"><a class="btn" href="https://khushu-cs.github.io/credit-card-default-risk-analytics/">Open the dashboard</a> <a class="btn ghost" href="https://github.com/khushu-cs/credit-card-default-risk-analytics">Read the code</a></p><p class="tools">Python, pandas, SQL (CTEs, window functions), scikit-learn, logistic regression, HTML and JavaScript</p></section><section class="split">
+  <div class="text">
+    <h2>The data</h2>
+    <p>The data is a public dataset from a Taiwanese bank, covering six months of bills, payments and repayment status for each customer, plus whether they defaulted the next month. It was collected during Taiwan's 2005 to 2006 card debt crisis, which is why 22% defaulted.</p>
+    <p>The raw file had 12 problems worth writing down, from undocumented category codes to a suspicious spike: "one month late" appears 3,688 times in September but only 34 times in the five months before. That's a change in how it was recorded, not a real jump, so my trends use a measure that was recorded consistently.</p>
+    <h2>Try it: set the cutoff</h2>
+    <p>My scorecard model gives every customer a predicted chance of default. The hard part for a bank is deciding where to draw the line. Catch more defaulters and you also bother more good customers.</p>
+  </div>
+  <div class="demo" id="cutoff">
+    <h3>Where would you set the cutoff?</h3>
+    <p class="sub">Each bar groups the 9,000 test customers by predicted risk. Drag the line: everyone to the right of it gets flagged for review.</p>
+    <div class="legend"><span><span class="key bad"></span>Defaulted</span><span><span class="key good"></span>Paid on time</span></div>
+    <div id="hist"></div>
+    <label class="slider">Flag customers with a predicted risk above <b id="cutVal"></b>
+      <input type="range" id="cut" min="0.06" max="0.9" step="0.02" value="0.3">
+    </label>
+    <p class="readout" id="cutOut" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="findings" aria-labelledby="f-h">
+  <h2 id="f-h">What I found</h2>
+  <div class="find-grid">
+    <div><span class="big">13% to 34%</span><p>Being one month behind nearly triples the default rate. At two months it reaches 69%. One missed payment is the moment to act.</p></div>
+    <div><span class="big">32% vs 12%</span><p>Default rates for the smallest credit lines against the largest. The limit says more than age, education or marital status, which fair lending rules restrict anyway.</p></div>
+    <div><span class="big">64%</span><p>of defaulted balances sit with customers who were already behind, who are only 32% of customers. Collections should start there.</p></div>
+    <div><span class="big">12.5%</span><p>Customers who paid in full defaulted slightly more often than minimum payers (11.2%). Not what the textbook predicts, but it's what the data shows, so I reported it.</p></div>
+  </div>
+  <figure class="fig"><img src="img/03_early_warning.png" alt="Charts showing default rate rising with the number of late months and with September payment status" loading="lazy"></figure>
+</section>
+
+<section class="steps-sec" aria-labelledby="m-h">
+  <h2 id="m-h">The risk score</h2>
+  <p class="narrow">A logistic regression behaviour score, the kind banks use for existing accounts. It looks only at behaviour: how late a customer is, how often, utilization, how much of each bill they pay, credit limit and inactivity. I left out sex, age, education and marital status on purpose.</p>
+  <div class="find-grid three">
+    <div><span class="big">0.75</span><p>AUC on the 30% of customers the model never saw in training (0.76 in five-fold cross-validation).</p></div>
+    <div><span class="big">Half</span><p>of all defaulters are in the riskiest 20% of customers.</p></div>
+    <div><span class="big">7.3%</span><p>default rate in the Low tier, 17% of customers. Good candidates for a credit line increase.</p></div>
+  </div>
+  <figure class="fig"><img src="img/09_risk_tiers.png" alt="Predicted against actual default rate for each risk tier" loading="lazy"></figure>
+</section>
+<section class="cs-end">
+  <a class="back" href="projects.html">&larr; All projects</a>
+  <p class="links"><a class="btn" href="https://khushu-cs.github.io/credit-card-default-risk-analytics/">Open the dashboard</a> <a class="btn ghost" href="https://github.com/khushu-cs/credit-card-default-risk-analytics">Read the code</a></p>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="f-about">
+      <a class="brand light" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+      <p>Data analyst at Accenture. Happy to talk about data, analytics and the projects on this site.</p>
+      <a class="f-mail" href="mailto:khushipatel8777@gmail.com">khushipatel8777@gmail.com</a>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.pdf">Resume</a>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <a href="banking.html">Banking analytics platform</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <a href="https://www.linkedin.com/in/khushi-patel-458190285">LinkedIn</a><a href="https://github.com/khushu-cs">GitHub</a>
+    </div>
+  </div>
+  <p class="f-base">&copy; 2026 Khushi Patel. Built by hand with HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

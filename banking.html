@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US banking analytics platform | Khushi Patel</title>
+<meta name="description" content="A PySpark platform for the whole US banking system: FDIC financials, 76,097 branches and 422,061 CFPB complaints, with a merger simulator.">
+<meta property="og:title" content="US banking analytics platform | Khushi Patel">
+<meta property="og:description" content="A PySpark platform for the whole US banking system: FDIC financials, 76,097 branches and 422,061 CFPB complaints, with a merger simulator.">
+<meta property="og:image" content="img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a class="btn sm" href="resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="banner">
+  <h1>US banking analytics platform</h1>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Banking analytics platform</span></nav>
+</section><section class="cs-intro">
+  <p class="cs-kind">Data engineering and analytics, built on public FDIC and CFPB data</p>
+  <p class="cs-lead">I built a data platform for the whole US banking system, so banks can be compared fairly on complaints, risk and market share. Every number is checked before it reaches a report.</p>
+  
+  <dl class="cs-stats"><div><dt>422,061</dt><dd>complaints streamed and checked</dd></div><div><dt>28</dt><dd>data quality checks per load</dd></div><div><dt>99.8%</dt><dd>of banks reconcile within 1%</dd></div></dl>
+</section><section class="cs-sec"><p class="links"><a class="btn" href="https://us-banking-analytics.streamlit.app">Open the live dashboard</a> <a class="btn ghost" href="https://github.com/khushu-cs/enterprise-data-analytics-platform">Read the code</a></p><p class="tools">PySpark, Spark Structured Streaming, Spark SQL, DuckDB, Power BI, Streamlit, pytest</p></section><section class="hero" aria-labelledby="claim">
+  <p class="hello">The question that started this project: which big US bank gets the fewest complaints for its size? Click any bank, or change what's being compared.</p>
+  <h2 id="claim" class="claim" aria-live="polite"></h2>
+  <div class="metrics" role="radiogroup" aria-label="What to compare">
+    <button role="radio" data-m="cpd">Complaints per $1B of deposits</button>
+    <button role="radio" data-m="card">Card complaints per $1B of card loans</button>
+    <button role="radio" data-m="mb">Complaints that got money back</button>
+    <button role="radio" data-m="roa">Return on assets</button>
+    <button role="radio" data-m="nco">Loans written off</button>
+  </div>
+  <div class="chart" id="bars" role="group" aria-label="The 19 largest US consumer banks"></div>
+  <p class="source">The 19 US banking groups with at least $100B in deposits and 500 complaints. Complaints from the CFPB, July 2025 to February 2026; deposits and financials from FDIC Call Reports, September 2025.</p>
+</section>
+
+<section class="split">
+  <div class="text">
+    <h2>Why it was hard</h2>
+    <p>The CFPB publishes every complaint it receives, but raw counts aren't fair. A bank with $2.6 trillion in deposits will always get more complaints than one with $50 billion. To compare banks properly I had to match each complaint to the right bank, then size it against that bank's balance sheet.</p>
+    <p>The matching was the hardest part. There's no shared ID between the CFPB and the FDIC, so I clean the names and only accept exact matches, plus a short list of reviewed overrides. I tried fuzzy matching first and dropped it when it linked "Finance of America" to Bank of America. A wrong match quietly puts one company's complaints on another bank's record, so leaving a name unmatched is the safer default.</p>
+    <h2>Try it: merge two banks</h2>
+    <p>Regulators judge a bank merger county by county, using the HHI: square each bank's percentage share of local deposits and add them up. The demo uses the real branch deposits for 16 large banks.</p>
+  </div>
+  <div class="demo" id="merger">
+    <h3>What if two banks merged?</h3>
+    <div class="pickers">
+      <label>Bank A <select id="mA"></select></label>
+      <label>Bank B <select id="mB"></select></label>
+    </div>
+    <p class="readout" id="mOut" aria-live="polite"></p>
+    <div id="mList"></div>
+    <p class="note">A county is flagged when the merged bank pushes the HHI above 1,800 and adds more than 200 points, the screen US regulators have long used. Deposit data: FDIC Summary of Deposits, June 2025.</p>
+  </div>
+</section>
+
+<section class="findings" aria-labelledby="f-h">
+  <h2 id="f-h">What the data shows</h2>
+  <div class="find-grid">
+    <div><span class="big">5.4</span><p>complaints per $1B of deposits at JPMorgan Chase, against a median of 6.7. That puts Chase 7th lowest of the 19 largest consumer banks.</p></div>
+    <div><span class="big">21.6</span><p>card complaints per $1B of card loans at Chase. Card lenders need their own yardstick, and on it Chase does better than Bank of America, Capital One and Citigroup.</p></div>
+    <div><span class="big">29%</span><p>of complaints in these product areas are actually about FDIC-insured banks. Most are about debt collectors, fintechs and loan servicers.</p></div>
+    <div><span class="big">78%</span><p>of US counties have highly concentrated deposit markets. Chase holds 35.7% of branch deposits in New York State.</p></div>
+  </div>
+  <figure class="fig"><img src="img/01_complaints_per_deposits.png" alt="Bar chart of complaints per $1 billion of deposits for the largest US consumer banks, with JPMorgan Chase highlighted" loading="lazy"></figure>
+</section>
+
+<section class="steps-sec" aria-labelledby="s-h">
+  <h2 id="s-h">How it's built</h2>
+  <ol class="steps">
+    <li><strong>Raw data in.</strong> FDIC financials, institutions and branches come from the BankFind API and are kept as raw Parquet with their source file and load time.</li>
+    <li><strong>A live complaint feed.</strong> A script drops one file of complaints per day into a landing folder, the way an upstream system would. Spark Structured Streaming picks them up and keeps its place in a checkpoint.</li>
+    <li><strong>Cleaning and rules.</strong> Rows that break a rule go to quarantine with the reason. A complaint sent twice is loaded once: re-sending a full day's file skipped all 1,923 rows.</li>
+    <li><strong>Matching names to banks.</strong> 3,374 company names are cleaned and matched to FDIC holding companies.</li>
+    <li><strong>A star schema.</strong> Spark SQL builds four dimensions, three fact tables and six marts, from a peer scorecard to a daily spike monitor.</li>
+    <li><strong>Checks before anything is published.</strong> 28 data quality checks run on every load, and deposits from two separate FDIC sources reconcile within 1% for 99.8% of banks.</li>
+    <li><strong>Reporting.</strong> The gold tables feed a Power BI model with 13 DAX measures and the live Streamlit dashboard.</li>
+  </ol>
+  <figure class="fig"><img src="img/03_stream_monitor.png" alt="Daily complaint volume from the streaming job, with spike alerts marked" loading="lazy"><figcaption>The daily complaint monitor compares each day with the same weekday over the past four weeks, so normal Monday peaks don't set off alerts.</figcaption></figure>
+</section>
+<section class="cs-end">
+  <a class="back" href="projects.html">&larr; All projects</a>
+  <p class="links"><a class="btn" href="https://us-banking-analytics.streamlit.app">Open the live dashboard</a> <a class="btn ghost" href="https://github.com/khushu-cs/enterprise-data-analytics-platform">Read the code</a></p>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="f-about">
+      <a class="brand light" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+      <p>Data analyst at Accenture. Happy to talk about data, analytics and the projects on this site.</p>
+      <a class="f-mail" href="mailto:khushipatel8777@gmail.com">khushipatel8777@gmail.com</a>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.pdf">Resume</a>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <a href="banking.html">Banking analytics platform</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <a href="https://www.linkedin.com/in/khushi-patel-458190285">LinkedIn</a><a href="https://github.com/khushu-cs">GitHub</a>
+    </div>
+  </div>
+  <p class="f-base">&copy; 2026 Khushi Patel. Built by hand with HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

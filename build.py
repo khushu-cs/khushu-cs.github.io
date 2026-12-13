@@ -1,0 +1,408 @@
+"""Builds Khushi Patel's portfolio pages from shared pieces.
+Run:  python build.py   (writes the .html files next to this script)
+Long project-page bodies live in parts/."""
+from pathlib import Path
+
+HERE = Path(__file__).parent
+PARTS = HERE / "parts"
+EMAIL = "khushipatel8777@gmail.com"
+LINKEDIN = "https://www.linkedin.com/in/khushi-patel-458190285"
+GITHUB = "https://github.com/khushu-cs"
+
+
+def part(name):
+    return (PARTS / name).read_text(encoding="utf-8")
+
+
+def head(title, desc):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+"""
+
+
+def header(section):
+    def nav(href, label, key):
+        cur = ' aria-current="page"' if key == section else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
+    return f"""<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+    <nav aria-label="Pages">
+      {nav("index.html", "Home", "home")}
+      {nav("about.html", "About", "about")}
+      {nav("projects.html", "Projects", "projects")}
+      <a class="btn sm" href="resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+"""
+
+
+def foot():
+    return f"""<footer class="foot">
+  <div class="foot-in">
+    <div class="f-about">
+      <a class="brand light" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+      <p>Data analyst at Accenture. Happy to talk about data, analytics and the projects on this site.</p>
+      <a class="f-mail" href="mailto:{EMAIL}">{EMAIL}</a>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.pdf">Resume</a>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <a href="banking.html">Banking analytics platform</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a>
+    </div>
+  </div>
+  <p class="f-base">&copy; 2026 Khushi Patel. Built by hand with HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+"""
+
+
+def page(f, title, desc, section, body):
+    html = head(title, desc) + header(section) + '<main id="main">\n' + body + "\n</main>\n" + foot()
+    (HERE / f).write_text(html, encoding="utf-8")
+
+
+def banner(title, crumb):
+    return f"""<section class="banner">
+  <h1>{title}</h1>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span></nav>
+</section>"""
+
+
+def intro(kind, statement, stats, note=""):
+    s = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in stats)
+    n = f'<p class="cs-note">{note}</p>' if note else ""
+    return f"""<section class="cs-intro">
+  <p class="cs-kind">{kind}</p>
+  <p class="cs-lead">{statement}</p>
+  {n}
+  <dl class="cs-stats">{s}</dl>
+</section>"""
+
+
+def endlinks(demo_href=None, demo_label=None, code=None):
+    d = f'<a class="btn" href="{demo_href}">{demo_label}</a>' if demo_href else ""
+    c = f'<a class="btn ghost" href="{code}">Read the code</a>' if code else ""
+    return f"""<section class="cs-end">
+  <a class="back" href="projects.html">&larr; All projects</a>
+  <p class="links">{d} {c}</p>
+</section>"""
+
+
+# ------------------------------------------------------------------ shared project rows
+ROWS = {
+    "credit": ("credit-risk.html", "Risk analytics", "Credit card default risk", ["SQL", "pandas", "scikit-learn"],
+               "Who stops paying, and how early a bank can tell, across 30,000 real cardholders. SQL analysis, early warning signals and a scorecard model with a cutoff tool you can drag.",
+               [("0.75 AUC", "on unseen customers"), ("34%", "default rate after one missed payment")], "analytics ml"),
+    "complaints": ("complaints.html", "Text analytics and search", "Bank complaint intelligence", ["DuckDB", "BM25", "Distillation"],
+                   "Four million CFPB complaints turned into a search engine with cited answers, plus a small model that routes each complaint to the right team.",
+                   [("18&times; smaller", "model, same accuracy"), ("+56%", "growth in card disputes found")], "engineering ml"),
+    "archer": ("archer.html", "Research", "ARCHER: teaching small models to reason", ["Reinforcement learning", "Python", "LLMs"],
+               "Research with Prof. Min Song at Stevens on a two-stage framework that helps small language models solve multi-step problems. I'm second author on the paper.",
+               [("2 stages", "TRACE and HiGRA"), ("Second", "author on the paper")], "research ml"),
+    "powerbi": (f"{GITHUB}/enterprise-data-analytics-platform/tree/main/powerbi", "Analytics and BI", "Power BI reporting model", ["Power BI", "DAX", "Star schema"],
+                "The banking platform's gold layer exported as a Power BI model, with relationships, 13 DAX measures, three report pages and figures to check against.",
+                [("13", "DAX measures"), ("7", "tables in the model")], "analytics"),
+    "ml": (f"{GITHUB}/ml-projects", "Machine learning", "Churn, fraud and pricing models", ["Python", "scikit-learn", "Jupyter"],
+           "Three notebooks taken from exploration to a tested model: bank customer churn, credit card fraud detection and insurance premium prediction.",
+           [("3 models", "built and tested"), ("Notebooks", "on GitHub")], "ml"),
+}
+
+
+def row(key, n):
+    href, kind, title, tags, desc, res, cats = ROWS[key]
+    t = "".join(f"<span>{x}</span>" for x in tags)
+    r = "".join(f"<b>{a}</b><small>{b}</small>" for a, b in res)
+    return f"""<li data-cat="{cats}"><a href="{href}">
+      <span class="r-num">{n:02d}</span>
+      <span class="r-kind">{kind}</span>
+      <span class="r-main"><strong>{title}</strong><span class="tags">{t}</span></span>
+      <span class="r-desc">{desc}</span>
+      <span class="r-res">{r}</span>
+    </a></li>"""
+
+
+FEATURE = part("feature.html")
+
+# ------------------------------------------------------------------ HOME
+page("index.html", "Khushi Patel, Data Analyst",
+     "Khushi Patel is a data analyst at Accenture working with SQL, Python, PySpark and Power BI. Projects you can try, built on real public data.",
+     "home", part("hero.html") + f"""
+
+<section class="sec" id="work" aria-labelledby="work-h">
+  <h2 id="work-h">Projects built on real data</h2>
+  <p class="sec-lede">End-to-end work on public data, from raw files to answers, starting with a platform you can try right now.</p>
+  {FEATURE}
+  <ul class="rows">
+    {row("credit", 1)}
+    {row("complaints", 2)}
+    {row("archer", 3)}
+  </ul>
+  <p class="center"><a class="btn ghost" href="projects.html">See all projects</a></p>
+</section>
+
+{part("caps.html")}
+
+<section class="sec alt" aria-labelledby="stack-h">
+  <h2 id="stack-h">The stack I reach for</h2>
+  <p class="sec-lede">Grouped by the kind of work. Pick a topic to read the project behind it.</p>
+  <div class="stack3">
+    <div class="st">
+      <h3>Analytics and BI</h3>
+      <p class="st-label">Projects</p>
+      <ul class="cs-links">
+        <li><a href="banking.html">Bank peer scorecard</a></li>
+        <li><a href="credit-risk.html">Credit risk segments</a></li>
+        <li><a href="complaints.html">Complaint trends in SQL</a></li>
+        <li><a href="{GITHUB}/enterprise-data-analytics-platform/tree/main/powerbi">Power BI model</a></li>
+      </ul>
+      <p class="st-label">Tools</p>
+      <p class="tags"><span>SQL</span><span>Excel</span><span>Power BI</span><span>DAX</span><span>pandas</span><span>Streamlit</span></p>
+    </div>
+    <div class="st">
+      <h3>Data engineering</h3>
+      <p class="st-label">Projects</p>
+      <ul class="cs-links">
+        <li><a href="banking.html">Batch and streaming pipeline</a></li>
+        <li><a href="banking.html">Data quality and reconciliation</a></li>
+        <li><a href="banking.html">Matching company names to banks</a></li>
+        <li><a href="complaints.html">Complaint data pipeline</a></li>
+      </ul>
+      <p class="st-label">Tools</p>
+      <p class="tags"><span>PySpark</span><span>Spark SQL</span><span>DuckDB</span><span>Databricks</span><span>Snowflake</span><span>AWS</span></p>
+    </div>
+    <div class="st">
+      <h3>Machine learning and AI</h3>
+      <p class="st-label">Projects</p>
+      <ul class="cs-links">
+        <li><a href="credit-risk.html">Credit risk scorecard</a></li>
+        <li><a href="complaints.html">Search with BM25</a></li>
+        <li><a href="complaints.html">Model distillation</a></li>
+        <li><a href="archer.html">ARCHER research</a></li>
+      </ul>
+      <p class="st-label">Tools</p>
+      <p class="tags"><span>Python</span><span>scikit-learn</span><span>PyTorch</span><span>LLMs</span><span>AWS Bedrock</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" aria-labelledby="about-h">
+  <div class="a-photo">
+    <img src="img/portrait.jpg" alt="Khushi Patel" width="400" height="500" loading="lazy">
+    <p class="socials"><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a><a href="mailto:{EMAIL}">Email</a></p>
+  </div>
+  <div class="a-text">
+    <h2 id="about-h">About me</h2>
+    <p>I'm a data analyst at Accenture, where I build validated, reporting-ready datasets with SQL, Python and PySpark across AWS, Databricks and Snowflake.</p>
+    <p>I started my career in Ahmedabad, India, working as an analyst while I finished my engineering degree. In 2024 I moved to the US for my master's at Stevens Institute of Technology, and I graduated in May 2026 with a 4.0.</p>
+    <p>What I enjoy most is the moment a messy dataset finally makes sense: the numbers reconcile, the outliers have a story, and I can explain the answer to someone who doesn't work with data.</p>
+    <p class="links"><a class="btn" href="about.html">More about me</a> <a class="btn ghost" href="resume.pdf">Resume</a></p>
+  </div>
+</section>
+""")
+
+# ------------------------------------------------------------------ ABOUT
+def role(years, title, place, line, body="", current=False, open_=False, tags=None, links=None):
+    cls = "role" + (" current" if current else "")
+    badge = '<span class="now">Current</span>' if current else ""
+    tag = ""
+    if tags:
+        tag = '<p class="tags">' + "".join(f"<span>{t}</span>" for t in tags) + "</p>"
+    lk = ""
+    if links:
+        lk = '<p class="r-links">' + "".join(f'<a href="{h}">{t}</a>' for h, t in links) + "</p>"
+    head_ = f"""<span class="r-yr">{years}</span><span class="r-dot" aria-hidden="true"></span>
+      <span class="r-txt">{badge}<strong>{title}</strong><span class="r-place">{place}</span><span class="r-line">{line}</span></span>"""
+    if body:
+        o = " open" if open_ else ""
+        return f"""<li class="{cls}"><details{o}><summary>{head_}<span class="plus" aria-hidden="true"></span></summary>
+      <div class="r-body">{body}{tag}{lk}</div></details></li>"""
+    return f'<li class="{cls}"><div class="r-static">{head_}</div></li>'
+
+
+TIMELINE = "\n".join([
+    role("2020 to 2024", "B.E. in Computer Engineering", "L.J. Institute of Engineering and Technology, Ahmedabad", "GPA 3.73",
+         "<p>Where I learned to program and first worked with databases. From my third year on, I studied and worked full time at the same time.</p>"),
+    role("2022 to 2023", "Data Analyst", "Webinnovax Solutions, Ahmedabad", "My first data job: Power BI dashboards and automated reporting",
+         "<p>I built Power BI dashboards for KPIs and business trends, and automated Excel reports that used to be put together by hand. I also wrote Python and SQL to pull, clean and check the data behind them.</p><p class=\"wins\"><span><b>40%</b> less reporting effort</span><span><b>25%</b> better reporting accuracy</span></p>",
+         tags=["Power BI", "Excel", "SQL", "Python"]),
+    role("2023 to 2024", "Data Analyst", "Arihant AI, Ahmedabad", "Data preparation for machine learning",
+         "<p>At an AI company I learned how much a model depends on the data underneath it. I profiled datasets for gaps, duplicates and outliers, wrote cleaning scripts the team reused, and tuned SQL for faster access.</p><p class=\"wins\"><span><b>45%</b> less data prep time</span><span><b>30%</b> faster data access</span></p>",
+         tags=["pandas", "BigQuery", "Snowflake", "Databricks"], links=[("credit-risk.html", "Similar work: credit risk analysis")]),
+    role("2024", "Moved from India to the US", "Ahmedabad to New Jersey", "A new country and a new chapter",
+         """<p>I left Ahmedabad to start my master's at Stevens. Starting over in a new country taught me as much as any class did.</p>
+         <svg class="flight" viewBox="0 0 520 150" role="img" aria-label="A flight path from Ahmedabad, India to New Jersey, USA">
+           <path class="arc" d="M470 112 C 380 10, 140 10, 50 112" />
+           <circle cx="470" cy="112" r="6" class="pt" /><circle cx="50" cy="112" r="6" class="pt" />
+           <circle r="5" class="plane"><animateMotion dur="3.2s" repeatCount="indefinite" path="M470 112 C 380 10, 140 10, 50 112" /></circle>
+           <text x="470" y="138" text-anchor="middle">Ahmedabad</text><text x="50" y="138" text-anchor="middle">New Jersey</text>
+         </svg>"""),
+    role("2024 to 2026", "M.S. in Computer Science", "Stevens Institute of Technology, Hoboken", "Graduated May 2026 with a 4.0 GPA",
+         """<ul class="list">
+           <li><b>Research Assistant</b> to Prof. Min Song on ARCHER, a reinforcement learning framework that helps small language models reason. I'm second author on the paper.</li>
+           <li><b>Graduate Teaching Assistant</b>, helping students through course material.</li>
+           <li><b>AWS certification</b> in Amazon Bedrock.</li>
+         </ul>""", links=[("archer.html", "ARCHER research"), ("complaints.html", "Complaint intelligence project")]),
+    role("2025 to now", "Data Analyst", "Accenture, USA", "Validated datasets and faster pipelines across AWS, Databricks and Snowflake",
+         """<p>I turn raw enterprise data into validated, reporting-ready datasets that dashboards and KPI reports depend on. I build curated datasets and dimensional models, and I automate the profiling, validation and reconciliation that used to be done by hand.</p>
+         <p class="wins"><span><b>35%</b> faster pipelines</span><span><b>50%</b> less manual validation</span></p>""",
+         current=True, open_=True, tags=["SQL", "Python", "PySpark", "AWS", "Databricks", "Snowflake"],
+         links=[("banking.html", "Similar work: banking analytics platform")]),
+])
+
+page("about.html", "About | Khushi Patel",
+     "Khushi Patel's story: from a data analyst job in Ahmedabad to a master's at Stevens and a data role at Accenture.",
+     "about", f"""
+<section class="about-top">
+  <p class="eyebrow-s">About me</p>
+  <h1>Hi, I'm Khushi</h1>
+  <p class="lede">Data analyst at Accenture. I turn messy data into numbers people can trust.</p>
+  <div class="about-grid">
+    <figure class="about-photo">
+      <img src="img/photo.jpg" alt="Khushi at her Stevens graduation, holding flowers and her diploma" width="720" height="960">
+      <figcaption>Graduation day at Stevens, May 2026</figcaption>
+    </figure>
+    <div class="about-story">
+      <p>My career started in Ahmedabad, India. I took my first data analyst job at Webinnovax while I was still studying computer engineering, building Power BI dashboards and automating reports that people used to make by hand. At Arihant AI I moved closer to machine learning and learned how much every model depends on clean, well-understood data.</p>
+      <p>In 2024 I moved to the US for my master's in Computer Science at Stevens Institute of Technology. Alongside classes I worked as a research assistant on ARCHER with Prof. Min Song, was a graduate teaching assistant, and earned an AWS certification. I graduated in May 2026 with a 4.0.</p>
+      <p>Today I'm a data analyst at Accenture, building validated datasets and faster pipelines with SQL, Python and PySpark. On my own time I build projects on real public data, like a platform covering every FDIC-insured bank. I care about getting the numbers right and explaining them clearly.</p>
+      <p class="links"><a class="btn" href="projects.html">Selected work</a> <a class="btn ghost" href="resume.pdf">Resume</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="tl-h">
+  <p class="eyebrow-s">Experience</p>
+  <h2 id="tl-h">From Ahmedabad to Accenture</h2>
+  <p class="sec-lede">Open a row to see what I did there.</p>
+  <ol class="timeline">
+    {TIMELINE}
+  </ol>
+</section>
+""")
+
+# ------------------------------------------------------------------ PROJECTS
+page("projects.html", "Projects | Khushi Patel",
+     "Data projects by Khushi Patel: a banking analytics platform, credit risk analysis, complaint search, ARCHER research and more.",
+     "projects", f"""
+<section class="proj-top">
+  <p class="eyebrow-s">Projects</p>
+  <h1>Six projects, raw data to answers</h1>
+  <p class="lede">Data platforms, analysis, dashboards and machine learning, all built on real public data. The banking platform, credit risk and complaint projects have live demos.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-f="all" aria-pressed="true">All work <span>6</span></button>
+    <button type="button" data-f="engineering" aria-pressed="false">Data engineering <span>2</span></button>
+    <button type="button" data-f="analytics" aria-pressed="false">Analytics and BI <span>3</span></button>
+    <button type="button" data-f="ml" aria-pressed="false">Machine learning <span>4</span></button>
+    <button type="button" data-f="research" aria-pressed="false">Research <span>1</span></button>
+  </div>
+</section>
+
+<section class="sec" aria-label="Project list">
+  <div class="fitem" data-cat="engineering analytics">{FEATURE}</div>
+  <div class="pgroup">
+    <h2>Analytics and data products</h2>
+    <p class="sec-lede">Questions answered end to end, from raw files to something people can use.</p>
+    <ul class="rows">
+      {row("credit", 1)}
+      {row("complaints", 2)}
+      {row("powerbi", 3)}
+    </ul>
+  </div>
+  <div class="pgroup">
+    <h2>Machine learning and research</h2>
+    <p class="sec-lede">Models, experiments and research from my master's.</p>
+    <ul class="rows">
+      {row("archer", 4)}
+      {row("ml", 5)}
+    </ul>
+  </div>
+  <p class="empty" hidden>No projects in this group yet.</p>
+</section>
+""")
+
+# ------------------------------------------------------------------ CASE STUDIES
+page("banking.html", "US banking analytics platform | Khushi Patel",
+     "A PySpark platform for the whole US banking system: FDIC financials, 76,097 branches and 422,061 CFPB complaints, with a merger simulator.",
+     "projects",
+     banner("US banking analytics platform", "Banking analytics platform")
+     + intro("Data engineering and analytics, built on public FDIC and CFPB data",
+             "I built a data platform for the whole US banking system, so banks can be compared fairly on complaints, risk and market share. Every number is checked before it reaches a report.",
+             [("422,061", "complaints streamed and checked"), ("28", "data quality checks per load"), ("99.8%", "of banks reconcile within 1%")])
+     + '<section class="cs-sec"><p class="links"><a class="btn" href="https://us-banking-analytics.streamlit.app">Open the live dashboard</a> <a class="btn ghost" href="https://github.com/khushu-cs/enterprise-data-analytics-platform">Read the code</a></p><p class="tools">PySpark, Spark Structured Streaming, Spark SQL, DuckDB, Power BI, Streamlit, pytest</p></section>'
+     + part("banking.html")
+     + endlinks("https://us-banking-analytics.streamlit.app", "Open the live dashboard", "https://github.com/khushu-cs/enterprise-data-analytics-platform"))
+
+page("credit-risk.html", "Credit card default risk | Khushi Patel",
+     "Credit card default risk analysis of 30,000 real cardholders: SQL, early-warning signals, a scorecard model and a risk cutoff tool.",
+     "projects",
+     banner("Credit card default risk", "Credit card default risk")
+     + intro("Risk analytics and modeling, on 30,000 real cardholders",
+             "I worked out who stops paying their credit card and how early a bank can tell, then turned it into a risk score and an action for every customer.",
+             [("0.75", "AUC on customers the model never saw"), ("34%", "default rate after one missed payment"), ("12", "data problems found and logged")])
+     + '<section class="cs-sec"><p class="links"><a class="btn" href="https://khushu-cs.github.io/credit-card-default-risk-analytics/">Open the dashboard</a> <a class="btn ghost" href="https://github.com/khushu-cs/credit-card-default-risk-analytics">Read the code</a></p><p class="tools">Python, pandas, SQL (CTEs, window functions), scikit-learn, logistic regression, HTML and JavaScript</p></section>'
+     + part("credit.html")
+     + endlinks("https://khushu-cs.github.io/credit-card-default-risk-analytics/", "Open the dashboard", "https://github.com/khushu-cs/credit-card-default-risk-analytics"))
+
+page("complaints.html", "Bank complaint intelligence | Khushi Patel",
+     "Four million CFPB complaints turned into a searchable, citable knowledge base, with SQL analysis and a distilled routing model.",
+     "projects",
+     banner("Bank complaint intelligence", "Complaint intelligence")
+     + intro("Text analytics, search and machine learning, on CFPB complaints",
+             "I turned four million consumer complaints into something you can question in plain English, with every answer backed by real customer quotes, and I measured the search honestly.",
+             [("117,179", "card and bank complaints analyzed"), ("44.6%", "top-10 search match rate vs 3.9% random"), ("18&times;", "smaller model, same accuracy")])
+     + '<section class="cs-sec"><p class="links"><a class="btn" href="https://bank-complaint-intelligence.streamlit.app">Open the live app</a> <a class="btn ghost" href="https://github.com/khushu-cs/Rag-Knowledge-Distillation-Platform">Read the code</a></p><p class="tools">Python, DuckDB, SQL, BM25 retrieval, knowledge distillation, scikit-learn, Streamlit</p></section>'
+     + part("complaints.html")
+     + endlinks("https://bank-complaint-intelligence.streamlit.app", "Open the live app", "https://github.com/khushu-cs/Rag-Knowledge-Distillation-Platform"))
+
+page("archer.html", "ARCHER research | Khushi Patel",
+     "ARCHER: research at Stevens on a two-stage reinforcement learning framework for reasoning in small language models.",
+     "projects",
+     banner("ARCHER: teaching small models to reason", "ARCHER research")
+     + intro("Research, reinforcement learning, Stevens Institute of Technology",
+             "As a research assistant to Prof. Min Song, I worked on a framework that helps small language models solve multi-step reasoning problems, and I'm second author on the paper.",
+             [("2 stages", "TRACE and HiGRA"), ("Small models", "the focus of the work"), ("Second", "author on the paper")],
+             note="This is a high-level account. The code and full results aren't public yet, so this page describes the problem and the approach rather than the details.")
+     + """<section class="cs-sec prose">
+  <h2>The problem</h2>
+  <p>Large language models can work through multi-step problems, but they're expensive to run. Small models are cheap and fast, yet they often lose the thread halfway through a chain of reasoning. The question behind ARCHER is how to teach a small model to reason more reliably without simply making it bigger.</p>
+  <h2>The approach</h2>
+  <p>ARCHER is a two-stage reinforcement learning framework:</p>
+  <ul>
+    <li><b>TRACE</b> takes written reasoning steps and compiles them into supervision the model can actually execute and check, rather than text it only imitates.</li>
+    <li><b>HiGRA</b> then refines the model's reasoning with reward signals, rewarding steps that execute correctly and lead to the right answer.</li>
+  </ul>
+  <h2>My part</h2>
+  <p>I worked on the project as a research assistant during my master's at Stevens, and I'm second author on the paper. It taught me to design experiments carefully, measure results against a fixed benchmark, and write up the method so someone else could check it.</p>
+  <h2>Why it matters for data work</h2>
+  <p>The habits carry straight over to analytics: define what "correct" means before you start, measure against a fixed set, and don't report a number you can't reproduce.</p>
+</section>"""
+     + endlinks())
+
+print("built index, about, projects, banking, credit-risk, complaints, archer")
