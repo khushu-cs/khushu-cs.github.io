@@ -67,7 +67,7 @@ def foot():
     </div>
     <div>
       <h2>Projects</h2>
-      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="iowa-sales.html">Iowa monthly sales report</a><a href="my-inflation.html">My Inflation</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="iowa-sales.html">Iowa monthly sales report</a><a href="my-inflation.html">My Inflation</a><a href="before-you-sign.html">Before You Sign</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
     </div>
     <div>
       <h2>Elsewhere</h2>
@@ -126,6 +126,9 @@ ROWS = {
     "inflation": ("my-inflation.html", "Interactive tool", "My Inflation", ["JavaScript", "CPI data", "Python"],
                   "Your own inflation rate from what you actually spend, whether your pay kept up, two households side by side, and what next year could cost.",
                   [("+32% vs +17%", "renter vs fixed-mortgage family since 2020"), ("12", "official price indexes")], "analytics"),
+    "bys": ("before-you-sign.html", "Live data product", "Before You Sign", ["NYC Open Data", "APIs", "JavaScript"],
+            "Type any New York address and get the building's real record, live from the city: serious violations, heat complaints, evictions and an A to F grade against similar buildings.",
+            [("149,104", "buildings benchmarked"), ("70%", "of serious violations in 5% of buildings")], "analytics engineering"),
     "credit": ("credit-risk.html", "Risk analytics", "Credit card default risk", ["SQL", "pandas", "scikit-learn"],
                "Who stops paying, and how early a bank can tell, across 30,000 real cardholders. SQL analysis, early warning signals and a scorecard model with a cutoff tool you can drag.",
                [("0.75 AUC", "on unseen customers"), ("34%", "default rate after one missed payment")], "analytics ml"),
@@ -169,12 +172,12 @@ page("index.html", "Khushi Patel, Data Analyst",
   <p class="sec-lede">End-to-end work on public data, from raw files to answers, starting with a platform you can try right now.</p>
   {FEATURE}
   <ul class="rows">
-    {row("messy", 1)}
-    {row("iowa", 2)}
-    {row("inflation", 3)}
-    {row("credit", 4)}
-    {row("complaints", 5)}
-    {row("archer", 6)}
+    {row("bys", 1)}
+    {row("messy", 2)}
+    {row("iowa", 3)}
+    {row("inflation", 4)}
+    {row("credit", 5)}
+    {row("complaints", 6)}
   </ul>
   <p class="center"><a class="btn ghost" href="projects.html">See all projects</a></p>
 </section>
@@ -192,6 +195,7 @@ page("index.html", "Khushi Patel, Data Analyst",
         <li><a href="messy-data.html">Data quality and SQL analysis</a></li>
         <li><a href="iowa-sales.html">Monthly report in Excel and Power BI</a></li>
         <li><a href="my-inflation.html">Personal inflation calculator</a></li>
+        <li><a href="before-you-sign.html">Building grades from live city data</a></li>
         <li><a href="banking.html">Bank peer scorecard</a></li>
         <li><a href="credit-risk.html">Credit risk segments</a></li>
         <li><a href="{GITHUB}/enterprise-data-analytics-platform/tree/main/powerbi">Power BI model</a></li>
@@ -327,12 +331,12 @@ page("projects.html", "Projects | Khushi Patel",
      "projects", f"""
 <section class="proj-top">
   <p class="eyebrow-s">Projects</p>
-  <h1>Nine projects, raw data to answers</h1>
-  <p class="lede">Data platforms, analysis, dashboards and machine learning, all built on real public data. Seven of them have something you can try in the browser.</p>
+  <h1>Ten projects, raw data to answers</h1>
+  <p class="lede">Data platforms, analysis, dashboards and machine learning, all built on real public data. Eight of them have something you can try in the browser.</p>
   <div class="filters" role="group" aria-label="Filter projects">
-    <button type="button" data-f="all" aria-pressed="true">All work <span>9</span></button>
-    <button type="button" data-f="engineering" aria-pressed="false">Data engineering <span>3</span></button>
-    <button type="button" data-f="analytics" aria-pressed="false">Analytics and BI <span>6</span></button>
+    <button type="button" data-f="all" aria-pressed="true">All work <span>10</span></button>
+    <button type="button" data-f="engineering" aria-pressed="false">Data engineering <span>4</span></button>
+    <button type="button" data-f="analytics" aria-pressed="false">Analytics and BI <span>7</span></button>
     <button type="button" data-f="ml" aria-pressed="false">Machine learning <span>4</span></button>
     <button type="button" data-f="research" aria-pressed="false">Research <span>1</span></button>
   </div>
@@ -344,20 +348,21 @@ page("projects.html", "Projects | Khushi Patel",
     <h2>Analytics and data products</h2>
     <p class="sec-lede">Questions answered end to end, from raw files to something people can use.</p>
     <ul class="rows">
-      {row("messy", 1)}
-      {row("iowa", 2)}
-      {row("inflation", 3)}
-      {row("credit", 4)}
-      {row("complaints", 5)}
-      {row("powerbi", 6)}
+      {row("bys", 1)}
+      {row("messy", 2)}
+      {row("iowa", 3)}
+      {row("inflation", 4)}
+      {row("credit", 5)}
+      {row("complaints", 6)}
+      {row("powerbi", 7)}
     </ul>
   </div>
   <div class="pgroup">
     <h2>Machine learning and research</h2>
     <p class="sec-lede">Models, experiments and research from my master's.</p>
     <ul class="rows">
-      {row("archer", 7)}
-      {row("ml", 8)}
+      {row("archer", 8)}
+      {row("ml", 9)}
     </ul>
   </div>
   <p class="empty" hidden>No projects in this group yet.</p>
@@ -494,6 +499,36 @@ page("my-inflation.html", "My Inflation | Khushi Patel",
   <p>BLS never published October 2025 for most indexes because of the federal shutdown. Rather than fill it in, the tool leaves a gap and won't let you start from that month. I also recompute the example budgets in a separate Python script, so the numbers in the browser are checked against an independent calculation.</p>
 </section>"""
      + endlinks("https://khushu-cs.github.io/my-inflation/", "Try the calculator", "https://github.com/khushu-cs/my-inflation"))
+
+page("before-you-sign.html", "Before You Sign | Khushi Patel",
+     "Before You Sign: type a New York City address and see the building's record live from NYC Open Data, graded against 149,104 similar buildings.",
+     "projects",
+     banner("Before You Sign", "Before You Sign")
+     + intro("Live data product, built on NYC Open Data",
+             "Renters in New York see a freshly painted apartment, not the building's history. I built a tool that pulls that history from six city datasets for any address and grades it against every similar building in the city.",
+             [("149,104", "buildings benchmarked, 2.7 million apartments"), ("70%", "of serious violations come from 5% of buildings"), ("4&times;", "more serious violations per apartment in the Bronx than Manhattan")])
+     + """<section class="cs-sec"><p class="links"><a class="btn" href="https://khushu-cs.github.io/before-you-sign/">Check a building</a> <a class="btn ghost" href="https://github.com/khushu-cs/before-you-sign">Read the code</a></p><p class="tools">NYC Open Data (Socrata API, SoQL), Python, JavaScript, percentile benchmarking, SVG charts</p></section>
+<section class="cs-sec prose">
+  <h2>The problem</h2>
+  <p>Everything a renter would want to know about a building is public: what housing inspectors found, how often tenants went without heat, how many households were evicted, whether the owner reported bedbugs. But it's spread across half a dozen datasets with codes, legal wording and different ID systems, so almost nobody checks before signing a lease.</p>
+  <h2>What I built</h2>
+  <ul>
+    <li><b>An address search</b> on the city's own address database that turns a typed address into the tax lot the city's records use.</li>
+    <li><b>A live report</b> fetched straight from NYC Open Data in the visitor's browser: violations, complaints, evictions, bedbugs and the owner's registration. No server, always current.</li>
+    <li><b>An A to F grade</b> that compares the building, per apartment, with every NYC building of the same size, using percentiles I built from three years of records for all 149,104 buildings.</li>
+    <li><b>Plain-language results.</b> Legal violation notices sorted into categories like pests, leaks and mold, lead paint and fire safety, plus questions to ask the landlord written from the building's own record.</li>
+    <li><b>A shortlist</b> to compare the buildings you're considering side by side.</li>
+  </ul>
+  <h2>What the data says</h2>
+  <ul>
+    <li>5% of buildings account for 70% of all serious violations. Most buildings are fine, so the specific address matters more than the neighborhood.</li>
+    <li>The Bronx had 68 serious violations per 100 apartments over three years; Manhattan had 16.</li>
+    <li>28% of buildings had at least one serious violation, and 18% had no violation, heat complaint or eviction at all.</li>
+  </ul>
+  <h2>Measured honestly</h2>
+  <p>My first version counted evictions per building and got 103,000. The city's own total was about 50,000. Evictions are recorded per tax lot, and big complexes have several buildings on one lot, so each eviction was being counted several times. Combining everything per lot brought it to 38,700, all within the buildings I compare.</p>
+</section>"""
+     + endlinks("https://khushu-cs.github.io/before-you-sign/", "Check a building", "https://github.com/khushu-cs/before-you-sign"))
 
 page("archer.html", "ARCHER research | Khushi Patel",
      "ARCHER: research at Stevens on a two-stage reinforcement learning framework for reasoning in small language models.",

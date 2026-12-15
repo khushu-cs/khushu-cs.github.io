@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before You Sign | Khushi Patel</title>
+<meta name="description" content="Before You Sign: type a New York City address and see the building's record live from NYC Open Data, graded against 149,104 similar buildings.">
+<meta property="og:title" content="Before You Sign | Khushi Patel">
+<meta property="og:description" content="Before You Sign: type a New York City address and see the building's record live from NYC Open Data, graded against 149,104 similar buildings.">
+<meta property="og:image" content="img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a class="btn sm" href="resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="banner">
+  <h1>Before You Sign</h1>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Before You Sign</span></nav>
+</section><section class="cs-intro">
+  <p class="cs-kind">Live data product, built on NYC Open Data</p>
+  <p class="cs-lead">Renters in New York see a freshly painted apartment, not the building's history. I built a tool that pulls that history from six city datasets for any address and grades it against every similar building in the city.</p>
+  
+  <dl class="cs-stats"><div><dt>149,104</dt><dd>buildings benchmarked, 2.7 million apartments</dd></div><div><dt>70%</dt><dd>of serious violations come from 5% of buildings</dd></div><div><dt>4&times;</dt><dd>more serious violations per apartment in the Bronx than Manhattan</dd></div></dl>
+</section><section class="cs-sec"><p class="links"><a class="btn" href="https://khushu-cs.github.io/before-you-sign/">Check a building</a> <a class="btn ghost" href="https://github.com/khushu-cs/before-you-sign">Read the code</a></p><p class="tools">NYC Open Data (Socrata API, SoQL), Python, JavaScript, percentile benchmarking, SVG charts</p></section>
+<section class="cs-sec prose">
+  <h2>The problem</h2>
+  <p>Everything a renter would want to know about a building is public: what housing inspectors found, how often tenants went without heat, how many households were evicted, whether the owner reported bedbugs. But it's spread across half a dozen datasets with codes, legal wording and different ID systems, so almost nobody checks before signing a lease.</p>
+  <h2>What I built</h2>
+  <ul>
+    <li><b>An address search</b> on the city's own address database that turns a typed address into the tax lot the city's records use.</li>
+    <li><b>A live report</b> fetched straight from NYC Open Data in the visitor's browser: violations, complaints, evictions, bedbugs and the owner's registration. No server, always current.</li>
+    <li><b>An A to F grade</b> that compares the building, per apartment, with every NYC building of the same size, using percentiles I built from three years of records for all 149,104 buildings.</li>
+    <li><b>Plain-language results.</b> Legal violation notices sorted into categories like pests, leaks and mold, lead paint and fire safety, plus questions to ask the landlord written from the building's own record.</li>
+    <li><b>A shortlist</b> to compare the buildings you're considering side by side.</li>
+  </ul>
+  <h2>What the data says</h2>
+  <ul>
+    <li>5% of buildings account for 70% of all serious violations. Most buildings are fine, so the specific address matters more than the neighborhood.</li>
+    <li>The Bronx had 68 serious violations per 100 apartments over three years; Manhattan had 16.</li>
+    <li>28% of buildings had at least one serious violation, and 18% had no violation, heat complaint or eviction at all.</li>
+  </ul>
+  <h2>Measured honestly</h2>
+  <p>My first version counted evictions per building and got 103,000. The city's own total was about 50,000. Evictions are recorded per tax lot, and big complexes have several buildings on one lot, so each eviction was being counted several times. Combining everything per lot brought it to 38,700, all within the buildings I compare.</p>
+</section><section class="cs-end">
+  <a class="back" href="projects.html">&larr; All projects</a>
+  <p class="links"><a class="btn" href="https://khushu-cs.github.io/before-you-sign/">Check a building</a> <a class="btn ghost" href="https://github.com/khushu-cs/before-you-sign">Read the code</a></p>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="f-about">
+      <a class="brand light" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+      <p>Data analyst at Accenture. Happy to talk about data, analytics and the projects on this site.</p>
+      <a class="f-mail" href="mailto:khushipatel8777@gmail.com">khushipatel8777@gmail.com</a>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.pdf">Resume</a>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="iowa-sales.html">Iowa monthly sales report</a><a href="my-inflation.html">My Inflation</a><a href="before-you-sign.html">Before You Sign</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <a href="https://www.linkedin.com/in/khushi-patel-458190285">LinkedIn</a><a href="https://github.com/khushu-cs">GitHub</a>
+    </div>
+  </div>
+  <p class="f-base">&copy; 2026 Khushi Patel. Built by hand with HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
