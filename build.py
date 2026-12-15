@@ -67,7 +67,7 @@ def foot():
     </div>
     <div>
       <h2>Projects</h2>
-      <a href="banking.html">Banking analytics platform</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
     </div>
     <div>
       <h2>Elsewhere</h2>
@@ -117,6 +117,9 @@ def endlinks(demo_href=None, demo_label=None, code=None):
 
 # ------------------------------------------------------------------ shared project rows
 ROWS = {
+    "messy": ("messy-data.html", "Data quality and SQL", "Messy data to answers", ["DuckDB", "SQL", "Data quality"],
+              "A million real retail transactions checked, cleaned and questioned. Switch the cleaning rules off to see the damage, run the SQL in your browser, or check your own CSV.",
+              [("49%", "overstatement caught before cleaning"), ("7", "SQL questions you can run live")], "analytics engineering"),
     "credit": ("credit-risk.html", "Risk analytics", "Credit card default risk", ["SQL", "pandas", "scikit-learn"],
                "Who stops paying, and how early a bank can tell, across 30,000 real cardholders. SQL analysis, early warning signals and a scorecard model with a cutoff tool you can drag.",
                [("0.75 AUC", "on unseen customers"), ("34%", "default rate after one missed payment")], "analytics ml"),
@@ -160,9 +163,10 @@ page("index.html", "Khushi Patel, Data Analyst",
   <p class="sec-lede">End-to-end work on public data, from raw files to answers, starting with a platform you can try right now.</p>
   {FEATURE}
   <ul class="rows">
-    {row("credit", 1)}
-    {row("complaints", 2)}
-    {row("archer", 3)}
+    {row("messy", 1)}
+    {row("credit", 2)}
+    {row("complaints", 3)}
+    {row("archer", 4)}
   </ul>
   <p class="center"><a class="btn ghost" href="projects.html">See all projects</a></p>
 </section>
@@ -177,9 +181,9 @@ page("index.html", "Khushi Patel, Data Analyst",
       <h3>Analytics and BI</h3>
       <p class="st-label">Projects</p>
       <ul class="cs-links">
+        <li><a href="messy-data.html">Data quality and SQL analysis</a></li>
         <li><a href="banking.html">Bank peer scorecard</a></li>
         <li><a href="credit-risk.html">Credit risk segments</a></li>
-        <li><a href="complaints.html">Complaint trends in SQL</a></li>
         <li><a href="{GITHUB}/enterprise-data-analytics-platform/tree/main/powerbi">Power BI model</a></li>
       </ul>
       <p class="st-label">Tools</p>
@@ -191,7 +195,7 @@ page("index.html", "Khushi Patel, Data Analyst",
       <ul class="cs-links">
         <li><a href="banking.html">Batch and streaming pipeline</a></li>
         <li><a href="banking.html">Data quality and reconciliation</a></li>
-        <li><a href="banking.html">Matching company names to banks</a></li>
+        <li><a href="messy-data.html">Cleaning rules you can switch off</a></li>
         <li><a href="complaints.html">Complaint data pipeline</a></li>
       </ul>
       <p class="st-label">Tools</p>
@@ -313,12 +317,12 @@ page("projects.html", "Projects | Khushi Patel",
      "projects", f"""
 <section class="proj-top">
   <p class="eyebrow-s">Projects</p>
-  <h1>Six projects, raw data to answers</h1>
-  <p class="lede">Data platforms, analysis, dashboards and machine learning, all built on real public data. The banking platform, credit risk and complaint projects have live demos.</p>
+  <h1>Seven projects, raw data to answers</h1>
+  <p class="lede">Data platforms, analysis, dashboards and machine learning, all built on real public data. Five of them have something you can try in the browser.</p>
   <div class="filters" role="group" aria-label="Filter projects">
-    <button type="button" data-f="all" aria-pressed="true">All work <span>6</span></button>
-    <button type="button" data-f="engineering" aria-pressed="false">Data engineering <span>2</span></button>
-    <button type="button" data-f="analytics" aria-pressed="false">Analytics and BI <span>3</span></button>
+    <button type="button" data-f="all" aria-pressed="true">All work <span>7</span></button>
+    <button type="button" data-f="engineering" aria-pressed="false">Data engineering <span>3</span></button>
+    <button type="button" data-f="analytics" aria-pressed="false">Analytics and BI <span>4</span></button>
     <button type="button" data-f="ml" aria-pressed="false">Machine learning <span>4</span></button>
     <button type="button" data-f="research" aria-pressed="false">Research <span>1</span></button>
   </div>
@@ -330,17 +334,18 @@ page("projects.html", "Projects | Khushi Patel",
     <h2>Analytics and data products</h2>
     <p class="sec-lede">Questions answered end to end, from raw files to something people can use.</p>
     <ul class="rows">
-      {row("credit", 1)}
-      {row("complaints", 2)}
-      {row("powerbi", 3)}
+      {row("messy", 1)}
+      {row("credit", 2)}
+      {row("complaints", 3)}
+      {row("powerbi", 4)}
     </ul>
   </div>
   <div class="pgroup">
     <h2>Machine learning and research</h2>
     <p class="sec-lede">Models, experiments and research from my master's.</p>
     <ul class="rows">
-      {row("archer", 4)}
-      {row("ml", 5)}
+      {row("archer", 5)}
+      {row("ml", 6)}
     </ul>
   </div>
   <p class="empty" hidden>No projects in this group yet.</p>
@@ -380,6 +385,36 @@ page("complaints.html", "Bank complaint intelligence | Khushi Patel",
      + '<section class="cs-sec"><p class="links"><a class="btn" href="https://bank-complaint-intelligence.streamlit.app">Open the live app</a> <a class="btn ghost" href="https://github.com/khushu-cs/Rag-Knowledge-Distillation-Platform">Read the code</a></p><p class="tools">Python, DuckDB, SQL, BM25 retrieval, knowledge distillation, scikit-learn, Streamlit</p></section>'
      + part("complaints.html")
      + endlinks("https://bank-complaint-intelligence.streamlit.app", "Open the live app", "https://github.com/khushu-cs/Rag-Knowledge-Distillation-Platform"))
+
+page("messy-data.html", "Messy data to answers | Khushi Patel",
+     "A million real retail transactions checked, cleaned and analyzed in SQL, with a data health check you can run on your own CSV.",
+     "projects",
+     banner("Messy data to answers", "Messy data to answers")
+     + intro("Data quality and SQL analysis, on 1,067,371 real retail transactions",
+             "Before answering any business question, I checked whether the data could be trusted. It couldn't yet, so I fixed it with rules I could explain and measured what each one changed.",
+             [("49%", "December 2010 overstatement caught"), ("£377,488", "that would have been counted twice"), ("7", "SQL questions that run in your browser")])
+     + """<section class="cs-sec"><p class="links"><a class="btn" href="https://khushu-cs.github.io/messy-data-to-answers/">Open the live page</a> <a class="btn ghost" href="https://github.com/khushu-cs/messy-data-to-answers">Read the code</a></p><p class="tools">Python, pandas, DuckDB, SQL (CTEs, window functions, cohorts, RFM), DuckDB-WASM, JavaScript</p></section>
+<section class="cs-sec prose">
+  <h2>The problem</h2>
+  <p>Most messy data doesn't look broken. This file of two years of sales from a UK online gift wholesaler opens without errors and its totals look plausible. But the same week sits in both yearly sheets, a quarter of the rows have no customer, cancellations, stock write-offs and bank charges are mixed in with sales, and one product can have several names. Any report built straight on it would be wrong, and nobody would notice.</p>
+  <h2>What I built</h2>
+  <ul>
+    <li><b>A health check and cleaning script</b> that finds nine kinds of problems and fixes them with six removal rules and two fixes, each logged with the rows it removed and the revenue it changed.</li>
+    <li><b>Cleaning switches</b> on the live page. Turn a rule off and see what a report on the raw file would have said. With no cleaning, December 2010 revenue is 49% too high.</li>
+    <li><b>Seven SQL questions</b> that run in the browser on all 1,021,332 clean rows using DuckDB-WASM, each in well under a second.</li>
+    <li><b>A data health check for any CSV.</b> Drop in a file and get a score out of 100, a ranked list of problems and a column-by-column profile, without the file leaving the computer.</li>
+  </ul>
+  <h2>What the data says</h2>
+  <ul>
+    <li>The top 10% of customers bring in 63% of revenue.</li>
+    <li>Only 21% of customers who first bought in the 2010 holiday season came back the next quarter, against 39 to 51% for other start dates.</li>
+    <li>888 customers who used to order often have gone quiet for about nine months. They hold 12% of all spending, £2.1M.</li>
+    <li>November is the peak month in both years, roughly three times February.</li>
+  </ul>
+  <h2>Measured honestly</h2>
+  <p>My customer segment counts first came out slightly differently in the browser than on my laptop. The cause was customers tied on the same value being split between groups in whatever order the engine read them. A tie-breaker on every ranking made the results identical everywhere, which is the kind of detail that decides whether two reports agree in a real team.</p>
+</section>"""
+     + endlinks("https://khushu-cs.github.io/messy-data-to-answers/", "Open the live page", "https://github.com/khushu-cs/messy-data-to-answers"))
 
 page("archer.html", "ARCHER research | Khushi Patel",
      "ARCHER: research at Stevens on a two-stage reinforcement learning framework for reasoning in small language models.",

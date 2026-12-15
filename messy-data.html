@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messy data to answers | Khushi Patel</title>
+<meta name="description" content="A million real retail transactions checked, cleaned and analyzed in SQL, with a data health check you can run on your own CSV.">
+<meta property="og:title" content="Messy data to answers | Khushi Patel">
+<meta property="og:description" content="A million real retail transactions checked, cleaned and analyzed in SQL, with a data health check you can run on your own CSV.">
+<meta property="og:image" content="img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a class="btn sm" href="resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="banner">
+  <h1>Messy data to answers</h1>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Messy data to answers</span></nav>
+</section><section class="cs-intro">
+  <p class="cs-kind">Data quality and SQL analysis, on 1,067,371 real retail transactions</p>
+  <p class="cs-lead">Before answering any business question, I checked whether the data could be trusted. It couldn't yet, so I fixed it with rules I could explain and measured what each one changed.</p>
+  
+  <dl class="cs-stats"><div><dt>49%</dt><dd>December 2010 overstatement caught</dd></div><div><dt>£377,488</dt><dd>that would have been counted twice</dd></div><div><dt>7</dt><dd>SQL questions that run in your browser</dd></div></dl>
+</section><section class="cs-sec"><p class="links"><a class="btn" href="https://khushu-cs.github.io/messy-data-to-answers/">Open the live page</a> <a class="btn ghost" href="https://github.com/khushu-cs/messy-data-to-answers">Read the code</a></p><p class="tools">Python, pandas, DuckDB, SQL (CTEs, window functions, cohorts, RFM), DuckDB-WASM, JavaScript</p></section>
+<section class="cs-sec prose">
+  <h2>The problem</h2>
+  <p>Most messy data doesn't look broken. This file of two years of sales from a UK online gift wholesaler opens without errors and its totals look plausible. But the same week sits in both yearly sheets, a quarter of the rows have no customer, cancellations, stock write-offs and bank charges are mixed in with sales, and one product can have several names. Any report built straight on it would be wrong, and nobody would notice.</p>
+  <h2>What I built</h2>
+  <ul>
+    <li><b>A health check and cleaning script</b> that finds nine kinds of problems and fixes them with six removal rules and two fixes, each logged with the rows it removed and the revenue it changed.</li>
+    <li><b>Cleaning switches</b> on the live page. Turn a rule off and see what a report on the raw file would have said. With no cleaning, December 2010 revenue is 49% too high.</li>
+    <li><b>Seven SQL questions</b> that run in the browser on all 1,021,332 clean rows using DuckDB-WASM, each in well under a second.</li>
+    <li><b>A data health check for any CSV.</b> Drop in a file and get a score out of 100, a ranked list of problems and a column-by-column profile, without the file leaving the computer.</li>
+  </ul>
+  <h2>What the data says</h2>
+  <ul>
+    <li>The top 10% of customers bring in 63% of revenue.</li>
+    <li>Only 21% of customers who first bought in the 2010 holiday season came back the next quarter, against 39 to 51% for other start dates.</li>
+    <li>888 customers who used to order often have gone quiet for about nine months. They hold 12% of all spending, £2.1M.</li>
+    <li>November is the peak month in both years, roughly three times February.</li>
+  </ul>
+  <h2>Measured honestly</h2>
+  <p>My customer segment counts first came out slightly differently in the browser than on my laptop. The cause was customers tied on the same value being split between groups in whatever order the engine read them. A tie-breaker on every ranking made the results identical everywhere, which is the kind of detail that decides whether two reports agree in a real team.</p>
+</section><section class="cs-end">
+  <a class="back" href="projects.html">&larr; All projects</a>
+  <p class="links"><a class="btn" href="https://khushu-cs.github.io/messy-data-to-answers/">Open the live page</a> <a class="btn ghost" href="https://github.com/khushu-cs/messy-data-to-answers">Read the code</a></p>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="f-about">
+      <a class="brand light" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+      <p>Data analyst at Accenture. Happy to talk about data, analytics and the projects on this site.</p>
+      <a class="f-mail" href="mailto:khushipatel8777@gmail.com">khushipatel8777@gmail.com</a>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.pdf">Resume</a>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <a href="https://www.linkedin.com/in/khushi-patel-458190285">LinkedIn</a><a href="https://github.com/khushu-cs">GitHub</a>
+    </div>
+  </div>
+  <p class="f-base">&copy; 2026 Khushi Patel. Built by hand with HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

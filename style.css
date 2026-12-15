@@ -218,6 +218,9 @@ details[open] .plus::after { transform: rotate(0deg); }
 .pgroup .sec-lede { margin-bottom: 8px; }
 .center { text-align: center; margin-top: 32px; }
 
+.stack4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.stack4 .st { background: #fff; }
+.stack4 .tags { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .stack3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .stack3 .st { background: #fff; }
 .st-label { font-size: 12px; font-weight: 600; color: var(--ink-3); margin: 18px 0 6px; }
@@ -543,7 +546,7 @@ main { view-transition-name: page; }
   .rows a { grid-template-columns: 1fr; grid-template-areas: "num" "kind" "main" "desc" "res"; row-gap: 8px; }
   .about-grid { grid-template-columns: 1fr; gap: 28px; }
   .about-photo { max-width: 340px; }
-  .stack3 { grid-template-columns: 1fr; }
+  .stack3, .stack4 { grid-template-columns: 1fr; }
   .cs-stats { grid-template-columns: 1fr; gap: 14px; }
   .role summary, .r-static { grid-template-columns: 16px 1fr 30px; }
   .r-yr { grid-column: 2; grid-row: 1; padding: 0; }
