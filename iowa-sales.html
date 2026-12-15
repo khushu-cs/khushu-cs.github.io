@@ -45,13 +45,16 @@
     <li><b>An Excel report</b> with one month dropdown. Headline numbers, changes against last month and last year, year to date, categories and top 10 counties, stores and products are all formulas, so next month is a refresh, not a rebuild.</li>
     <li><b>A Power BI version</b> as a small star schema with a date table and DAX measures for month-on-month, year-on-year and year to date, with a written build guide.</li>
     <li><b>An interactive page</b> where you can flip between the raw file and the cleaned numbers, pick any month, and hover over a county map of Iowa.</li>
+    <li><b>A "spot the problem" game</b> that shows the raw monthly totals and asks you to click the months you'd question before revealing the duplicates.</li>
+    <li><b>"Why sales changed"</b>, which splits each month's change into the number of selling days and the sales per day, so a longer month isn't mistaken for growth.</li>
+    <li><b>A brand lookup</b> across 2,226 products and <b>a county comparison</b> for any two of Iowa's 99 counties.</li>
   </ul>
   <h2>What the data says</h2>
   <ul>
     <li>2026 is close to flat: $376.4M through November, 1.8% below the same months of 2025. November itself was up 3.8%.</li>
     <li>Whiskey is the biggest category, then vodka. Tito's Handmade Vodka is the top product in 22 of 23 months.</li>
     <li>Polk County, which is Des Moines, makes up about a quarter of the state's sales.</li>
-    <li>Stores order on weekdays only, so the number of weekdays in a month moves the total more than demand does.</li>
+    <li>November 2026 had two more selling days than November 2025. Those two days are worth more than the whole 3.8% rise; per selling day, sales were down 6.1%.</li>
   </ul>
   <h2>Measured honestly</h2>
   <p>For every month without duplicates, the cleaned total matches the raw file to the cent, so the cleaning removes only what it should. The Excel report and the web page both show $35,991,958 for November 2026, the Power BI guide gives the same figures to check against, and running the script again from the raw files gives the same totals.</p>
@@ -73,7 +76,7 @@
     </div>
     <div>
       <h2>Projects</h2>
-      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="iowa-sales.html">Iowa monthly sales report</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="iowa-sales.html">Iowa monthly sales report</a><a href="my-inflation.html">My Inflation</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
     </div>
     <div>
       <h2>Elsewhere</h2>

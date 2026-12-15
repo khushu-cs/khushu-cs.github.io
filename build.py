@@ -67,7 +67,7 @@ def foot():
     </div>
     <div>
       <h2>Projects</h2>
-      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="iowa-sales.html">Iowa monthly sales report</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="iowa-sales.html">Iowa monthly sales report</a><a href="my-inflation.html">My Inflation</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
     </div>
     <div>
       <h2>Elsewhere</h2>
@@ -123,6 +123,9 @@ ROWS = {
     "iowa": ("iowa-sales.html", "Reporting and BI", "Iowa monthly sales report", ["Excel", "Power BI", "DuckDB"],
              "A monthly sales report on 5.3 million state liquor orders, in Excel, Power BI and an interactive page. The raw file said November sales fell 48%. They rose 3.8%.",
              [("$95.9M", "of duplicate sales caught"), ("3", "versions of one report")], "analytics"),
+    "inflation": ("my-inflation.html", "Interactive tool", "My Inflation", ["JavaScript", "CPI data", "Python"],
+                  "Your own inflation rate from what you actually spend, whether your pay kept up, two households side by side, and what next year could cost.",
+                  [("+32% vs +17%", "renter vs fixed-mortgage family since 2020"), ("12", "official price indexes")], "analytics"),
     "credit": ("credit-risk.html", "Risk analytics", "Credit card default risk", ["SQL", "pandas", "scikit-learn"],
                "Who stops paying, and how early a bank can tell, across 30,000 real cardholders. SQL analysis, early warning signals and a scorecard model with a cutoff tool you can drag.",
                [("0.75 AUC", "on unseen customers"), ("34%", "default rate after one missed payment")], "analytics ml"),
@@ -168,9 +171,10 @@ page("index.html", "Khushi Patel, Data Analyst",
   <ul class="rows">
     {row("messy", 1)}
     {row("iowa", 2)}
-    {row("credit", 3)}
-    {row("complaints", 4)}
-    {row("archer", 5)}
+    {row("inflation", 3)}
+    {row("credit", 4)}
+    {row("complaints", 5)}
+    {row("archer", 6)}
   </ul>
   <p class="center"><a class="btn ghost" href="projects.html">See all projects</a></p>
 </section>
@@ -187,6 +191,7 @@ page("index.html", "Khushi Patel, Data Analyst",
       <ul class="cs-links">
         <li><a href="messy-data.html">Data quality and SQL analysis</a></li>
         <li><a href="iowa-sales.html">Monthly report in Excel and Power BI</a></li>
+        <li><a href="my-inflation.html">Personal inflation calculator</a></li>
         <li><a href="banking.html">Bank peer scorecard</a></li>
         <li><a href="credit-risk.html">Credit risk segments</a></li>
         <li><a href="{GITHUB}/enterprise-data-analytics-platform/tree/main/powerbi">Power BI model</a></li>
@@ -322,12 +327,12 @@ page("projects.html", "Projects | Khushi Patel",
      "projects", f"""
 <section class="proj-top">
   <p class="eyebrow-s">Projects</p>
-  <h1>Eight projects, raw data to answers</h1>
-  <p class="lede">Data platforms, analysis, dashboards and machine learning, all built on real public data. Six of them have something you can try in the browser.</p>
+  <h1>Nine projects, raw data to answers</h1>
+  <p class="lede">Data platforms, analysis, dashboards and machine learning, all built on real public data. Seven of them have something you can try in the browser.</p>
   <div class="filters" role="group" aria-label="Filter projects">
-    <button type="button" data-f="all" aria-pressed="true">All work <span>8</span></button>
+    <button type="button" data-f="all" aria-pressed="true">All work <span>9</span></button>
     <button type="button" data-f="engineering" aria-pressed="false">Data engineering <span>3</span></button>
-    <button type="button" data-f="analytics" aria-pressed="false">Analytics and BI <span>5</span></button>
+    <button type="button" data-f="analytics" aria-pressed="false">Analytics and BI <span>6</span></button>
     <button type="button" data-f="ml" aria-pressed="false">Machine learning <span>4</span></button>
     <button type="button" data-f="research" aria-pressed="false">Research <span>1</span></button>
   </div>
@@ -341,17 +346,18 @@ page("projects.html", "Projects | Khushi Patel",
     <ul class="rows">
       {row("messy", 1)}
       {row("iowa", 2)}
-      {row("credit", 3)}
-      {row("complaints", 4)}
-      {row("powerbi", 5)}
+      {row("inflation", 3)}
+      {row("credit", 4)}
+      {row("complaints", 5)}
+      {row("powerbi", 6)}
     </ul>
   </div>
   <div class="pgroup">
     <h2>Machine learning and research</h2>
     <p class="sec-lede">Models, experiments and research from my master's.</p>
     <ul class="rows">
-      {row("archer", 6)}
-      {row("ml", 7)}
+      {row("archer", 7)}
+      {row("ml", 8)}
     </ul>
   </div>
   <p class="empty" hidden>No projects in this group yet.</p>
@@ -408,6 +414,7 @@ page("messy-data.html", "Messy data to answers | Khushi Patel",
     <li><b>A health check and cleaning script</b> that finds nine kinds of problems and fixes them with six removal rules and two fixes, each logged with the rows it removed and the revenue it changed.</li>
     <li><b>Cleaning switches</b> on the live page. Turn a rule off and see what a report on the raw file would have said. With no cleaning, December 2010 revenue is 49% too high.</li>
     <li><b>Seven SQL questions</b> that run in the browser on all 1,021,332 clean rows using DuckDB-WASM, each in well under a second.</li>
+    <li><b>A SQL editor</b> where visitors write their own queries on the same million rows, with examples, a clickable schema, helpful error messages and a CSV download.</li>
     <li><b>A data health check for any CSV.</b> Drop in a file and get a score out of 100, a ranked list of problems and a column-by-column profile, without the file leaving the computer.</li>
   </ul>
   <h2>What the data says</h2>
@@ -439,18 +446,54 @@ page("iowa-sales.html", "Iowa monthly sales report | Khushi Patel",
     <li><b>An Excel report</b> with one month dropdown. Headline numbers, changes against last month and last year, year to date, categories and top 10 counties, stores and products are all formulas, so next month is a refresh, not a rebuild.</li>
     <li><b>A Power BI version</b> as a small star schema with a date table and DAX measures for month-on-month, year-on-year and year to date, with a written build guide.</li>
     <li><b>An interactive page</b> where you can flip between the raw file and the cleaned numbers, pick any month, and hover over a county map of Iowa.</li>
+    <li><b>A "spot the problem" game</b> that shows the raw monthly totals and asks you to click the months you'd question before revealing the duplicates.</li>
+    <li><b>"Why sales changed"</b>, which splits each month's change into the number of selling days and the sales per day, so a longer month isn't mistaken for growth.</li>
+    <li><b>A brand lookup</b> across 2,226 products and <b>a county comparison</b> for any two of Iowa's 99 counties.</li>
   </ul>
   <h2>What the data says</h2>
   <ul>
     <li>2026 is close to flat: $376.4M through November, 1.8% below the same months of 2025. November itself was up 3.8%.</li>
     <li>Whiskey is the biggest category, then vodka. Tito's Handmade Vodka is the top product in 22 of 23 months.</li>
     <li>Polk County, which is Des Moines, makes up about a quarter of the state's sales.</li>
-    <li>Stores order on weekdays only, so the number of weekdays in a month moves the total more than demand does.</li>
+    <li>November 2026 had two more selling days than November 2025. Those two days are worth more than the whole 3.8% rise; per selling day, sales were down 6.1%.</li>
   </ul>
   <h2>Measured honestly</h2>
   <p>For every month without duplicates, the cleaned total matches the raw file to the cent, so the cleaning removes only what it should. The Excel report and the web page both show $35,991,958 for November 2026, the Power BI guide gives the same figures to check against, and running the script again from the raw files gives the same totals.</p>
 </section>"""
      + endlinks("https://khushu-cs.github.io/iowa-monthly-sales-report/", "Open the live report", "https://github.com/khushu-cs/iowa-monthly-sales-report"))
+
+page("my-inflation.html", "My Inflation | Khushi Patel",
+     "A personal inflation calculator: put in what you spend and see how much your own costs have risen, using official BLS price indexes.",
+     "projects",
+     banner("My Inflation", "My Inflation")
+     + intro("Interactive tool, built on U.S. Bureau of Labor Statistics price data",
+             "The inflation number on the news is an average, and nobody spends like the average. I built a calculator that works out your own rate from what you actually spend.",
+             [("+31.6%", "a renting student's prices since January 2020"), ("+16.9%", "a family with a fixed mortgage, same period"), ("+30.1%", "the official CPI")])
+     + """<section class="cs-sec"><p class="links"><a class="btn" href="https://khushu-cs.github.io/my-inflation/">Try the calculator</a> <a class="btn ghost" href="https://github.com/khushu-cs/my-inflation">Read the code</a></p><p class="tools">Python, pandas, FRED and BLS CPI data, JavaScript, SVG charts, weighted index math</p></section>
+<section class="cs-sec prose">
+  <h2>The question</h2>
+  <p>When someone says inflation is 3%, they mean prices for an average basket of everything the country buys. But a student who pays rent, a family with a fixed-rate mortgage and a retiree with big medical bills buy very different baskets. I wanted to see how far apart their numbers really are, and to let anyone check their own.</p>
+  <h2>What I built</h2>
+  <ul>
+    <li><b>A calculator</b> with twelve budget lines, each matched to an official Consumer Price Index. Move a slider and your rate, the official rate and the dollar difference update straight away.</li>
+    <li><b>A chart over time</b> of your prices against the official CPI from any start month back to 2000.</li>
+    <li><b>A breakdown</b> of which bills are behind your increase, and a receipt that prices the same month of spending then and now.</li>
+    <li><b>Did your pay keep up?</b> Put in your pay then and now, and it tells you whether you're ahead or behind your own prices, in percent and dollars.</li>
+    <li><b>Two households side by side</b>, such as a renter against a family with a fixed mortgage, with both lines over time.</li>
+    <li><b>What if prices keep moving?</b> Scenarios like "gas spikes 30%" or "the last 12 months repeat", with a slider for every bill, showing what your month would cost next year.</li>
+    <li><b>Biggest movers this year</b>, every index ranked by its 12-month change, and a card for every index back to 2000.</li>
+    <li><b>A share link</b> that puts the budget in the URL. Nothing is sent anywhere.</li>
+  </ul>
+  <h2>What the data says</h2>
+  <ul>
+    <li>Since January 2020 the official CPI is up 30.1%. A student who mostly pays rent is up 31.6%, a retiree 26.4%, and a family with a fixed mortgage only 16.9%, because their biggest bill never changed.</li>
+    <li>Over just the last year the three are close together, between 3.0% and 3.8%. The differences build up slowly.</li>
+    <li>Electricity is up 46% since January 2020, the most of any budget line in the tool.</li>
+  </ul>
+  <h2>Measured honestly</h2>
+  <p>BLS never published October 2025 for most indexes because of the federal shutdown. Rather than fill it in, the tool leaves a gap and won't let you start from that month. I also recompute the example budgets in a separate Python script, so the numbers in the browser are checked against an independent calculation.</p>
+</section>"""
+     + endlinks("https://khushu-cs.github.io/my-inflation/", "Try the calculator", "https://github.com/khushu-cs/my-inflation"))
 
 page("archer.html", "ARCHER research | Khushi Patel",
      "ARCHER: research at Stevens on a two-stage reinforcement learning framework for reasoning in small language models.",

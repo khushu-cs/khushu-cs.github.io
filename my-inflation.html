@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Inflation | Khushi Patel</title>
+<meta name="description" content="A personal inflation calculator: put in what you spend and see how much your own costs have risen, using official BLS price indexes.">
+<meta property="og:title" content="My Inflation | Khushi Patel">
+<meta property="og:description" content="A personal inflation calculator: put in what you spend and see how much your own costs have risen, using official BLS price indexes.">
+<meta property="og:image" content="img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a class="btn sm" href="resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="banner">
+  <h1>My Inflation</h1>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">My Inflation</span></nav>
+</section><section class="cs-intro">
+  <p class="cs-kind">Interactive tool, built on U.S. Bureau of Labor Statistics price data</p>
+  <p class="cs-lead">The inflation number on the news is an average, and nobody spends like the average. I built a calculator that works out your own rate from what you actually spend.</p>
+  
+  <dl class="cs-stats"><div><dt>+31.6%</dt><dd>a renting student's prices since January 2020</dd></div><div><dt>+16.9%</dt><dd>a family with a fixed mortgage, same period</dd></div><div><dt>+30.1%</dt><dd>the official CPI</dd></div></dl>
+</section><section class="cs-sec"><p class="links"><a class="btn" href="https://khushu-cs.github.io/my-inflation/">Try the calculator</a> <a class="btn ghost" href="https://github.com/khushu-cs/my-inflation">Read the code</a></p><p class="tools">Python, pandas, FRED and BLS CPI data, JavaScript, SVG charts, weighted index math</p></section>
+<section class="cs-sec prose">
+  <h2>The question</h2>
+  <p>When someone says inflation is 3%, they mean prices for an average basket of everything the country buys. But a student who pays rent, a family with a fixed-rate mortgage and a retiree with big medical bills buy very different baskets. I wanted to see how far apart their numbers really are, and to let anyone check their own.</p>
+  <h2>What I built</h2>
+  <ul>
+    <li><b>A calculator</b> with twelve budget lines, each matched to an official Consumer Price Index. Move a slider and your rate, the official rate and the dollar difference update straight away.</li>
+    <li><b>A chart over time</b> of your prices against the official CPI from any start month back to 2000.</li>
+    <li><b>A breakdown</b> of which bills are behind your increase, and a receipt that prices the same month of spending then and now.</li>
+    <li><b>Did your pay keep up?</b> Put in your pay then and now, and it tells you whether you're ahead or behind your own prices, in percent and dollars.</li>
+    <li><b>Two households side by side</b>, such as a renter against a family with a fixed mortgage, with both lines over time.</li>
+    <li><b>What if prices keep moving?</b> Scenarios like "gas spikes 30%" or "the last 12 months repeat", with a slider for every bill, showing what your month would cost next year.</li>
+    <li><b>Biggest movers this year</b>, every index ranked by its 12-month change, and a card for every index back to 2000.</li>
+    <li><b>A share link</b> that puts the budget in the URL. Nothing is sent anywhere.</li>
+  </ul>
+  <h2>What the data says</h2>
+  <ul>
+    <li>Since January 2020 the official CPI is up 30.1%. A student who mostly pays rent is up 31.6%, a retiree 26.4%, and a family with a fixed mortgage only 16.9%, because their biggest bill never changed.</li>
+    <li>Over just the last year the three are close together, between 3.0% and 3.8%. The differences build up slowly.</li>
+    <li>Electricity is up 46% since January 2020, the most of any budget line in the tool.</li>
+  </ul>
+  <h2>Measured honestly</h2>
+  <p>BLS never published October 2025 for most indexes because of the federal shutdown. Rather than fill it in, the tool leaves a gap and won't let you start from that month. I also recompute the example budgets in a separate Python script, so the numbers in the browser are checked against an independent calculation.</p>
+</section><section class="cs-end">
+  <a class="back" href="projects.html">&larr; All projects</a>
+  <p class="links"><a class="btn" href="https://khushu-cs.github.io/my-inflation/">Try the calculator</a> <a class="btn ghost" href="https://github.com/khushu-cs/my-inflation">Read the code</a></p>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="f-about">
+      <a class="brand light" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+      <p>Data analyst at Accenture. Happy to talk about data, analytics and the projects on this site.</p>
+      <a class="f-mail" href="mailto:khushipatel8777@gmail.com">khushipatel8777@gmail.com</a>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.pdf">Resume</a>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="iowa-sales.html">Iowa monthly sales report</a><a href="my-inflation.html">My Inflation</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <a href="https://www.linkedin.com/in/khushi-patel-458190285">LinkedIn</a><a href="https://github.com/khushu-cs">GitHub</a>
+    </div>
+  </div>
+  <p class="f-base">&copy; 2026 Khushi Patel. Built by hand with HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
