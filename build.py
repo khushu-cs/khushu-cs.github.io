@@ -67,7 +67,7 @@ def foot():
     </div>
     <div>
       <h2>Projects</h2>
-      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="iowa-sales.html">Iowa monthly sales report</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
     </div>
     <div>
       <h2>Elsewhere</h2>
@@ -120,6 +120,9 @@ ROWS = {
     "messy": ("messy-data.html", "Data quality and SQL", "Messy data to answers", ["DuckDB", "SQL", "Data quality"],
               "A million real retail transactions checked, cleaned and questioned. Switch the cleaning rules off to see the damage, run the SQL in your browser, or check your own CSV.",
               [("49%", "overstatement caught before cleaning"), ("7", "SQL questions you can run live")], "analytics engineering"),
+    "iowa": ("iowa-sales.html", "Reporting and BI", "Iowa monthly sales report", ["Excel", "Power BI", "DuckDB"],
+             "A monthly sales report on 5.3 million state liquor orders, in Excel, Power BI and an interactive page. The raw file said November sales fell 48%. They rose 3.8%.",
+             [("$95.9M", "of duplicate sales caught"), ("3", "versions of one report")], "analytics"),
     "credit": ("credit-risk.html", "Risk analytics", "Credit card default risk", ["SQL", "pandas", "scikit-learn"],
                "Who stops paying, and how early a bank can tell, across 30,000 real cardholders. SQL analysis, early warning signals and a scorecard model with a cutoff tool you can drag.",
                [("0.75 AUC", "on unseen customers"), ("34%", "default rate after one missed payment")], "analytics ml"),
@@ -164,9 +167,10 @@ page("index.html", "Khushi Patel, Data Analyst",
   {FEATURE}
   <ul class="rows">
     {row("messy", 1)}
-    {row("credit", 2)}
-    {row("complaints", 3)}
-    {row("archer", 4)}
+    {row("iowa", 2)}
+    {row("credit", 3)}
+    {row("complaints", 4)}
+    {row("archer", 5)}
   </ul>
   <p class="center"><a class="btn ghost" href="projects.html">See all projects</a></p>
 </section>
@@ -182,6 +186,7 @@ page("index.html", "Khushi Patel, Data Analyst",
       <p class="st-label">Projects</p>
       <ul class="cs-links">
         <li><a href="messy-data.html">Data quality and SQL analysis</a></li>
+        <li><a href="iowa-sales.html">Monthly report in Excel and Power BI</a></li>
         <li><a href="banking.html">Bank peer scorecard</a></li>
         <li><a href="credit-risk.html">Credit risk segments</a></li>
         <li><a href="{GITHUB}/enterprise-data-analytics-platform/tree/main/powerbi">Power BI model</a></li>
@@ -317,12 +322,12 @@ page("projects.html", "Projects | Khushi Patel",
      "projects", f"""
 <section class="proj-top">
   <p class="eyebrow-s">Projects</p>
-  <h1>Seven projects, raw data to answers</h1>
-  <p class="lede">Data platforms, analysis, dashboards and machine learning, all built on real public data. Five of them have something you can try in the browser.</p>
+  <h1>Eight projects, raw data to answers</h1>
+  <p class="lede">Data platforms, analysis, dashboards and machine learning, all built on real public data. Six of them have something you can try in the browser.</p>
   <div class="filters" role="group" aria-label="Filter projects">
-    <button type="button" data-f="all" aria-pressed="true">All work <span>7</span></button>
+    <button type="button" data-f="all" aria-pressed="true">All work <span>8</span></button>
     <button type="button" data-f="engineering" aria-pressed="false">Data engineering <span>3</span></button>
-    <button type="button" data-f="analytics" aria-pressed="false">Analytics and BI <span>4</span></button>
+    <button type="button" data-f="analytics" aria-pressed="false">Analytics and BI <span>5</span></button>
     <button type="button" data-f="ml" aria-pressed="false">Machine learning <span>4</span></button>
     <button type="button" data-f="research" aria-pressed="false">Research <span>1</span></button>
   </div>
@@ -335,17 +340,18 @@ page("projects.html", "Projects | Khushi Patel",
     <p class="sec-lede">Questions answered end to end, from raw files to something people can use.</p>
     <ul class="rows">
       {row("messy", 1)}
-      {row("credit", 2)}
-      {row("complaints", 3)}
-      {row("powerbi", 4)}
+      {row("iowa", 2)}
+      {row("credit", 3)}
+      {row("complaints", 4)}
+      {row("powerbi", 5)}
     </ul>
   </div>
   <div class="pgroup">
     <h2>Machine learning and research</h2>
     <p class="sec-lede">Models, experiments and research from my master's.</p>
     <ul class="rows">
-      {row("archer", 5)}
-      {row("ml", 6)}
+      {row("archer", 6)}
+      {row("ml", 7)}
     </ul>
   </div>
   <p class="empty" hidden>No projects in this group yet.</p>
@@ -415,6 +421,36 @@ page("messy-data.html", "Messy data to answers | Khushi Patel",
   <p>My customer segment counts first came out slightly differently in the browser than on my laptop. The cause was customers tied on the same value being split between groups in whatever order the engine read them. A tie-breaker on every ranking made the results identical everywhere, which is the kind of detail that decides whether two reports agree in a real team.</p>
 </section>"""
      + endlinks("https://khushu-cs.github.io/messy-data-to-answers/", "Open the live page", "https://github.com/khushu-cs/messy-data-to-answers"))
+
+page("iowa-sales.html", "Iowa monthly sales report | Khushi Patel",
+     "A monthly sales report on 5.3 million Iowa liquor orders in Excel, Power BI and an interactive web page, and the duplicate rows that made November look like a crash.",
+     "projects",
+     banner("Iowa monthly sales report", "Iowa monthly sales report")
+     + intro("Reporting and BI, on 5,288,314 real state sales records",
+             "I built the monthly sales report a business would send around on the first of the month, in Excel, Power BI and on the web. Checking the data first turned a 48% drop into a 3.8% rise.",
+             [("554,098", "duplicate rows found and removed"), ("$95.9M", "of sales that would have been counted twice"), ("221", "Excel formulas, zero errors")])
+     + """<section class="cs-sec"><p class="links"><a class="btn" href="https://khushu-cs.github.io/iowa-monthly-sales-report/">Open the live report</a> <a class="btn ghost" href="https://github.com/khushu-cs/iowa-monthly-sales-report">Read the code</a></p><p class="tools">DuckDB, SQL, Python, pandas, Excel (SUMIFS, INDEX/MATCH, data validation), Power BI and DAX, JavaScript, SVG</p></section>
+<section class="cs-sec prose">
+  <h2>The problem</h2>
+  <p>Iowa sells all liquor wholesale itself and publishes every order a store places. A monthly report on that file looks simple: add up sales, compare with last month and last year. But summed as published, October to December 2025 come out near double a normal month. Nearly every row from November and December 2025 is in the file twice. A report built on it would tell management that November 2026 sales fell 48% and the year is down 14%.</p>
+  <h2>What I built</h2>
+  <ul>
+    <li><b>A cleaning script in DuckDB</b> that reads all 5.3 million rows, removes exact duplicates, fills missing counties from each store's usual county, merges stores that appear under several names, and keeps returns as negative sales. It runs in under a minute on a laptop.</li>
+    <li><b>An Excel report</b> with one month dropdown. Headline numbers, changes against last month and last year, year to date, categories and top 10 counties, stores and products are all formulas, so next month is a refresh, not a rebuild.</li>
+    <li><b>A Power BI version</b> as a small star schema with a date table and DAX measures for month-on-month, year-on-year and year to date, with a written build guide.</li>
+    <li><b>An interactive page</b> where you can flip between the raw file and the cleaned numbers, pick any month, and hover over a county map of Iowa.</li>
+  </ul>
+  <h2>What the data says</h2>
+  <ul>
+    <li>2026 is close to flat: $376.4M through November, 1.8% below the same months of 2025. November itself was up 3.8%.</li>
+    <li>Whiskey is the biggest category, then vodka. Tito's Handmade Vodka is the top product in 22 of 23 months.</li>
+    <li>Polk County, which is Des Moines, makes up about a quarter of the state's sales.</li>
+    <li>Stores order on weekdays only, so the number of weekdays in a month moves the total more than demand does.</li>
+  </ul>
+  <h2>Measured honestly</h2>
+  <p>For every month without duplicates, the cleaned total matches the raw file to the cent, so the cleaning removes only what it should. The Excel report and the web page both show $35,991,958 for November 2026, the Power BI guide gives the same figures to check against, and running the script again from the raw files gives the same totals.</p>
+</section>"""
+     + endlinks("https://khushu-cs.github.io/iowa-monthly-sales-report/", "Open the live report", "https://github.com/khushu-cs/iowa-monthly-sales-report"))
 
 page("archer.html", "ARCHER research | Khushi Patel",
      "ARCHER: research at Stevens on a two-stage reinforcement learning framework for reasoning in small language models.",

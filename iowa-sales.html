@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iowa monthly sales report | Khushi Patel</title>
+<meta name="description" content="A monthly sales report on 5.3 million Iowa liquor orders in Excel, Power BI and an interactive web page, and the duplicate rows that made November look like a crash.">
+<meta property="og:title" content="Iowa monthly sales report | Khushi Patel">
+<meta property="og:description" content="A monthly sales report on 5.3 million Iowa liquor orders in Excel, Power BI and an interactive web page, and the duplicate rows that made November look like a crash.">
+<meta property="og:image" content="img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a class="btn sm" href="resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="banner">
+  <h1>Iowa monthly sales report</h1>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Iowa monthly sales report</span></nav>
+</section><section class="cs-intro">
+  <p class="cs-kind">Reporting and BI, on 5,288,314 real state sales records</p>
+  <p class="cs-lead">I built the monthly sales report a business would send around on the first of the month, in Excel, Power BI and on the web. Checking the data first turned a 48% drop into a 3.8% rise.</p>
+  
+  <dl class="cs-stats"><div><dt>554,098</dt><dd>duplicate rows found and removed</dd></div><div><dt>$95.9M</dt><dd>of sales that would have been counted twice</dd></div><div><dt>221</dt><dd>Excel formulas, zero errors</dd></div></dl>
+</section><section class="cs-sec"><p class="links"><a class="btn" href="https://khushu-cs.github.io/iowa-monthly-sales-report/">Open the live report</a> <a class="btn ghost" href="https://github.com/khushu-cs/iowa-monthly-sales-report">Read the code</a></p><p class="tools">DuckDB, SQL, Python, pandas, Excel (SUMIFS, INDEX/MATCH, data validation), Power BI and DAX, JavaScript, SVG</p></section>
+<section class="cs-sec prose">
+  <h2>The problem</h2>
+  <p>Iowa sells all liquor wholesale itself and publishes every order a store places. A monthly report on that file looks simple: add up sales, compare with last month and last year. But summed as published, October to December 2025 come out near double a normal month. Nearly every row from November and December 2025 is in the file twice. A report built on it would tell management that November 2026 sales fell 48% and the year is down 14%.</p>
+  <h2>What I built</h2>
+  <ul>
+    <li><b>A cleaning script in DuckDB</b> that reads all 5.3 million rows, removes exact duplicates, fills missing counties from each store's usual county, merges stores that appear under several names, and keeps returns as negative sales. It runs in under a minute on a laptop.</li>
+    <li><b>An Excel report</b> with one month dropdown. Headline numbers, changes against last month and last year, year to date, categories and top 10 counties, stores and products are all formulas, so next month is a refresh, not a rebuild.</li>
+    <li><b>A Power BI version</b> as a small star schema with a date table and DAX measures for month-on-month, year-on-year and year to date, with a written build guide.</li>
+    <li><b>An interactive page</b> where you can flip between the raw file and the cleaned numbers, pick any month, and hover over a county map of Iowa.</li>
+  </ul>
+  <h2>What the data says</h2>
+  <ul>
+    <li>2026 is close to flat: $376.4M through November, 1.8% below the same months of 2025. November itself was up 3.8%.</li>
+    <li>Whiskey is the biggest category, then vodka. Tito's Handmade Vodka is the top product in 22 of 23 months.</li>
+    <li>Polk County, which is Des Moines, makes up about a quarter of the state's sales.</li>
+    <li>Stores order on weekdays only, so the number of weekdays in a month moves the total more than demand does.</li>
+  </ul>
+  <h2>Measured honestly</h2>
+  <p>For every month without duplicates, the cleaned total matches the raw file to the cent, so the cleaning removes only what it should. The Excel report and the web page both show $35,991,958 for November 2026, the Power BI guide gives the same figures to check against, and running the script again from the raw files gives the same totals.</p>
+</section><section class="cs-end">
+  <a class="back" href="projects.html">&larr; All projects</a>
+  <p class="links"><a class="btn" href="https://khushu-cs.github.io/iowa-monthly-sales-report/">Open the live report</a> <a class="btn ghost" href="https://github.com/khushu-cs/iowa-monthly-sales-report">Read the code</a></p>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="f-about">
+      <a class="brand light" href="index.html"><span class="logo" aria-hidden="true">KP</span><span class="bn">Khushi Patel<small>Data analytics and engineering</small></span></a>
+      <p>Data analyst at Accenture. Happy to talk about data, analytics and the projects on this site.</p>
+      <a class="f-mail" href="mailto:khushipatel8777@gmail.com">khushipatel8777@gmail.com</a>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.pdf">Resume</a>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <a href="banking.html">Banking analytics platform</a><a href="messy-data.html">Messy data to answers</a><a href="iowa-sales.html">Iowa monthly sales report</a><a href="credit-risk.html">Credit card default risk</a><a href="complaints.html">Complaint intelligence</a><a href="archer.html">ARCHER research</a>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <a href="https://www.linkedin.com/in/khushi-patel-458190285">LinkedIn</a><a href="https://github.com/khushu-cs">GitHub</a>
+    </div>
+  </div>
+  <p class="f-base">&copy; 2026 Khushi Patel. Built by hand with HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
